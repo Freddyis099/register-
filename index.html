@@ -1,0 +1,4861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07152d">
+  <meta name="description" content="Khujand MUN — Model United Nations Conference registration.">
+  <title>Khujand MUN — Model United Nations Conference</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================================================
+       KHUJAND MUN — SINGLE FILE WEBSITE
+       HTML + CSS + JavaScript
+       ========================================================= */
+
+    :root {
+      --navy-950: #030a17;
+      --navy-900: #07152d;
+      --navy-850: #0a1c3a;
+      --navy-800: #10264a;
+      --blue: #2c65c8;
+      --blue-light: #78a9ff;
+      --gold: #d9b86c;
+      --gold-light: #f0d99a;
+      --white: #ffffff;
+      --text: #172033;
+      --muted: #687286;
+      --soft: #f5f7fb;
+      --border: #e2e7ef;
+      --success: #16845b;
+      --danger: #c83b4a;
+      --warning: #a16b12;
+      --shadow: 0 20px 60px rgba(6, 21, 45, .10);
+      --radius: 18px;
+      --radius-lg: 28px;
+      --container: 1180px;
+      --transition: 220ms ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "DM Sans", sans-serif;
+      color: var(--text);
+      background: #fff;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body.menu-open {
+      overflow: hidden;
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img,
+    svg {
+      max-width: 100%;
+    }
+
+    :focus-visible {
+      outline: 3px solid rgba(44, 101, 200, .35);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: min(calc(100% - 40px), var(--container));
+      margin-inline: auto;
+    }
+
+    .section {
+      padding: 105px 0;
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--blue);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .section-label::before {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .section-title {
+      font-family: "Manrope", sans-serif;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      line-height: 1.1;
+      letter-spacing: -.04em;
+      color: var(--navy-900);
+      margin-bottom: 18px;
+    }
+
+    .section-copy {
+      max-width: 680px;
+      color: var(--muted);
+      font-size: 1.04rem;
+    }
+
+    /* =========================================================
+       HEADER
+       ========================================================= */
+
+    .header {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 1000;
+      height: 78px;
+      color: white;
+      background: rgba(7, 21, 45, .72);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      transition: background var(--transition), box-shadow var(--transition);
+    }
+
+    .header.scrolled {
+      background: rgba(7, 21, 45, .95);
+      box-shadow: 0 8px 30px rgba(0,0,0,.16);
+    }
+
+    .nav {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-family: "Manrope", sans-serif;
+      font-weight: 800;
+      letter-spacing: .08em;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border: 1px solid rgba(217,184,108,.8);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+
+    .brand-mark::before,
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      transform: rotate(45deg);
+    }
+
+    .brand-mark::before {
+      width: 21px;
+      height: 10px;
+    }
+
+    .brand-mark::after {
+      width: 10px;
+      height: 21px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      font-size: .88rem;
+      color: rgba(255,255,255,.76);
+      transition: color var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+    }
+
+    .nav-register {
+      padding: 11px 18px;
+      border: 1px solid rgba(217,184,108,.6);
+      border-radius: 999px;
+      color: #fff !important;
+      background: rgba(217,184,108,.08);
+    }
+
+    .nav-register:hover {
+      background: rgba(217,184,108,.18);
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 0;
+      background: transparent;
+      color: white;
+      width: 44px;
+      height: 44px;
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 23px;
+      height: 2px;
+      background: white;
+      margin: 5px auto;
+      transition: transform var(--transition);
+    }
+
+    /* =========================================================
+       HERO
+       ========================================================= */
+
+    .hero {
+      min-height: 760px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      color: white;
+      background:
+        radial-gradient(circle at 82% 25%, rgba(54,112,211,.22), transparent 28%),
+        radial-gradient(circle at 15% 90%, rgba(217,184,108,.08), transparent 25%),
+        linear-gradient(135deg, var(--navy-950), var(--navy-900) 55%, #0d2345);
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: .18;
+      background-image:
+        linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+      background-size: 70px 70px;
+      mask-image: linear-gradient(to right, black, transparent 75%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding-top: 65px;
+      width: 58%;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--gold-light);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 42px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero h1 {
+      font-family: "Manrope", sans-serif;
+      font-size: clamp(3.3rem, 8vw, 7.4rem);
+      line-height: .88;
+      letter-spacing: -.07em;
+      margin-bottom: 25px;
+    }
+
+    .hero-subtitle {
+      font-family: "Manrope", sans-serif;
+      font-size: clamp(1.05rem, 2vw, 1.45rem);
+      font-weight: 600;
+      color: rgba(255,255,255,.84);
+      margin-bottom: 17px;
+    }
+
+    .hero-tagline {
+      font-size: 1rem;
+      color: rgba(255,255,255,.58);
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      min-height: 48px;
+      border-radius: 10px;
+      padding: 12px 20px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 9px;
+      transition:
+        transform var(--transition),
+        background var(--transition),
+        border-color var(--transition),
+        box-shadow var(--transition);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--navy-950);
+      box-shadow: 0 10px 25px rgba(217,184,108,.18);
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-light);
+    }
+
+    .btn-secondary {
+      color: white;
+      background: rgba(255,255,255,.04);
+      border-color: rgba(255,255,255,.2);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255,255,255,.09);
+    }
+
+    .btn-dark {
+      color: white;
+      background: var(--navy-900);
+    }
+
+    .btn-outline {
+      background: white;
+      color: var(--navy-900);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--navy-800);
+    }
+
+    .hero-orbit {
+      position: absolute;
+      width: min(46vw, 620px);
+      height: min(46vw, 620px);
+      min-width: 360px;
+      min-height: 360px;
+      right: -70px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 1px solid rgba(120,169,255,.18);
+      border-radius: 50%;
+    }
+
+    .hero-orbit::before,
+    .hero-orbit::after {
+      content: "";
+      position: absolute;
+      inset: 8%;
+      border: 1px solid rgba(217,184,108,.15);
+      border-radius: 50%;
+      transform: rotate(55deg) scaleY(.48);
+    }
+
+    .hero-orbit::after {
+      transform: rotate(-55deg) scaleY(.48);
+    }
+
+    .globe {
+      position: absolute;
+      inset: 24%;
+      border: 1px solid rgba(120,169,255,.42);
+      border-radius: 50%;
+      background:
+        linear-gradient(90deg, transparent 47%, rgba(120,169,255,.25) 48%, rgba(120,169,255,.25) 52%, transparent 53%),
+        linear-gradient(transparent 47%, rgba(120,169,255,.25) 48%, rgba(120,169,255,.25) 52%, transparent 53%),
+        radial-gradient(circle at 35% 30%, rgba(120,169,255,.13), transparent 50%);
+      box-shadow: 0 0 90px rgba(52,111,210,.12);
+    }
+
+    .globe::before,
+    .globe::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(120,169,255,.2);
+      border-radius: 50%;
+    }
+
+    .globe::before {
+      inset: 13% 27%;
+    }
+
+    .globe::after {
+      inset: 27% 13%;
+    }
+
+    .orbit-dot {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 18px rgba(217,184,108,.6);
+      top: 15%;
+      right: 24%;
+    }
+
+    .hero-stats {
+      position: absolute;
+      z-index: 4;
+      bottom: 55px;
+      right: 0;
+      left: 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      max-width: 600px;
+      margin-left: auto;
+    }
+
+    .hero-stat {
+      padding: 16px 22px;
+      border-left: 1px solid rgba(255,255,255,.15);
+    }
+
+    .hero-stat strong {
+      display: block;
+      color: white;
+      font-family: "Manrope", sans-serif;
+      font-size: 1.15rem;
+    }
+
+    .hero-stat span {
+      color: rgba(255,255,255,.48);
+      font-size: .78rem;
+    }
+
+    /* =========================================================
+       ABOUT
+       ========================================================= */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-card {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 42px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-card::before {
+      content: "DIPLOMACY";
+      position: absolute;
+      top: 30px;
+      right: -35px;
+      color: rgba(7,21,45,.035);
+      font-family: "Manrope", sans-serif;
+      font-weight: 800;
+      font-size: 4rem;
+      transform: rotate(90deg);
+    }
+
+    .about-number {
+      color: var(--gold);
+      font-family: "Manrope", sans-serif;
+      font-size: 4rem;
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .about-card h3 {
+      font-family: "Manrope", sans-serif;
+      font-size: 1.3rem;
+      color: var(--navy-900);
+      margin-bottom: 10px;
+    }
+
+    .about-card p {
+      color: var(--muted);
+    }
+
+    .about-copy p {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .notice {
+      margin-top: 28px;
+      padding: 17px 18px;
+      border-left: 3px solid var(--gold);
+      background: #fbf9f3;
+      color: #5e5b52;
+      font-size: .92rem;
+    }
+
+    /* =========================================================
+       WHY PARTICIPATE
+       ========================================================= */
+
+    .center-heading {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 55px;
+    }
+
+    .center-heading .section-label {
+      justify-content: center;
+    }
+
+    .benefits {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .benefit {
+      padding: 30px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: white;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+
+    .benefit:hover {
+      transform: translateY(-5px);
+      border-color: #ccd5e3;
+      box-shadow: var(--shadow);
+    }
+
+    .benefit-icon {
+      width: 45px;
+      height: 45px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      color: var(--blue);
+      background: #edf3ff;
+      margin-bottom: 22px;
+      font-weight: 800;
+    }
+
+    .benefit h3 {
+      font-family: "Manrope", sans-serif;
+      color: var(--navy-900);
+      font-size: 1.12rem;
+      margin-bottom: 8px;
+    }
+
+    .benefit p {
+      color: var(--muted);
+      font-size: .92rem;
+    }
+
+    /* =========================================================
+       EVENT
+       ========================================================= */
+
+    .event-section {
+      background: var(--navy-900);
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .event-section::after {
+      content: "";
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      right: -220px;
+      top: -180px;
+      border: 1px solid rgba(217,184,108,.12);
+      border-radius: 50%;
+    }
+
+    .event-section .section-label {
+      color: var(--gold-light);
+    }
+
+    .event-section .section-title {
+      color: white;
+    }
+
+    .event-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 45px;
+    }
+
+    .event-item {
+      padding: 25px;
+      border: 1px solid rgba(255,255,255,.1);
+      background: rgba(255,255,255,.035);
+      border-radius: var(--radius);
+    }
+
+    .event-item span {
+      display: block;
+      color: rgba(255,255,255,.45);
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      font-size: .68rem;
+      font-weight: 700;
+      margin-bottom: 7px;
+    }
+
+    .event-item strong {
+      font-family: "Manrope", sans-serif;
+      font-size: 1.05rem;
+    }
+
+    /* =========================================================
+       REGISTRATION
+       ========================================================= */
+
+    .registration-section {
+      background: #f7f8fb;
+    }
+
+    .registration-shell {
+      max-width: 1080px;
+      margin: 50px auto 0;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .registration-top {
+      padding: 30px 35px;
+      border-bottom: 1px solid var(--border);
+      background: #fff;
+    }
+
+    .progress-line {
+      position: relative;
+      height: 3px;
+      background: #e9edf3;
+      margin: 14px 20px 0;
+    }
+
+    .progress-fill {
+      position: absolute;
+      height: 100%;
+      left: 0;
+      top: 0;
+      width: 14.28%;
+      background: var(--blue);
+      transition: width 350ms ease;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+    }
+
+    .step {
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .step-number {
+      width: 32px;
+      height: 32px;
+      margin: 0 auto 8px;
+      border: 1px solid #dce2eb;
+      border-radius: 50%;
+      background: white;
+      display: grid;
+      place-items: center;
+      color: #8a94a5;
+      font-size: .75rem;
+      font-weight: 800;
+      transition: all var(--transition);
+    }
+
+    .step-label {
+      font-size: .65rem;
+      color: #8a94a5;
+      font-weight: 700;
+    }
+
+    .step.active .step-number {
+      color: white;
+      background: var(--blue);
+      border-color: var(--blue);
+      box-shadow: 0 5px 16px rgba(44,101,200,.25);
+    }
+
+    .step.active .step-label {
+      color: var(--navy-900);
+    }
+
+    .step.done .step-number {
+      color: white;
+      background: var(--success);
+      border-color: var(--success);
+    }
+
+    .form-area {
+      padding: 40px;
+    }
+
+    .form-step {
+      display: none;
+      animation: stepIn .3s ease;
+    }
+
+    .form-step.active {
+      display: block;
+    }
+
+    @keyframes stepIn {
+      from { opacity: 0; transform: translateX(12px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .form-heading {
+      margin-bottom: 30px;
+    }
+
+    .form-heading h3 {
+      font-family: "Manrope", sans-serif;
+      color: var(--navy-900);
+      font-size: 1.7rem;
+      letter-spacing: -.03em;
+    }
+
+    .form-heading p {
+      color: var(--muted);
+      font-size: .92rem;
+      margin-top: 5px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 19px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-label {
+      display: block;
+      color: #283247;
+      font-size: .84rem;
+      font-weight: 700;
+      margin-bottom: 7px;
+    }
+
+    .required {
+      color: var(--danger);
+    }
+
+    .input,
+    .select,
+    .textarea {
+      width: 100%;
+      border: 1px solid #d9e0ea;
+      background: #fff;
+      color: var(--text);
+      border-radius: 10px;
+      padding: 12px 13px;
+      min-height: 46px;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .textarea {
+      min-height: 135px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    .input:hover,
+    .select:hover,
+    .textarea:hover {
+      border-color: #b9c5d5;
+    }
+
+    .input:focus,
+    .select:focus,
+    .textarea:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 4px rgba(44,101,200,.09);
+      outline: none;
+    }
+
+    .input.invalid,
+    .select.invalid,
+    .textarea.invalid {
+      border-color: var(--danger);
+      box-shadow: 0 0 0 3px rgba(200,59,74,.07);
+    }
+
+    .field-error {
+      min-height: 17px;
+      margin-top: 5px;
+      color: var(--danger);
+      font-size: .75rem;
+    }
+
+    .help-text {
+      color: var(--muted);
+      font-size: .76rem;
+      margin-top: 6px;
+    }
+
+    .radio-grid,
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .choice-grid.three {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .choice {
+      position: relative;
+    }
+
+    .choice input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .choice label {
+      min-height: 48px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      color: #475168;
+      font-size: .86rem;
+      transition: all var(--transition);
+      background: white;
+    }
+
+    .choice label:hover {
+      border-color: #b8c5d7;
+      background: #fafbfd;
+    }
+
+    .choice input:checked + label {
+      color: var(--blue);
+      border-color: var(--blue);
+      background: #f0f5ff;
+      box-shadow: 0 0 0 2px rgba(44,101,200,.06);
+      font-weight: 700;
+    }
+
+    .english-card {
+      padding: 22px;
+      background: #f7f9fc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 25px;
+    }
+
+    .english-card-title {
+      font-family: "Manrope", sans-serif;
+      font-weight: 800;
+      color: var(--navy-900);
+      margin-bottom: 17px;
+    }
+
+    .level-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
+    }
+
+    .level-grid .choice label {
+      display: block;
+      text-align: center;
+      padding: 13px 7px;
+    }
+
+    .level-code {
+      display: block;
+      font-family: "Manrope", sans-serif;
+      font-weight: 800;
+      font-size: 1.05rem;
+      margin-bottom: 2px;
+    }
+
+    .level-name {
+      display: block;
+      font-size: .65rem;
+      color: var(--muted);
+    }
+
+    .slider-row {
+      margin-bottom: 18px;
+    }
+
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    .slider-value {
+      color: var(--blue);
+    }
+
+    .range {
+      width: 100%;
+      accent-color: var(--blue);
+      cursor: pointer;
+    }
+
+    .range-labels {
+      display: flex;
+      justify-content: space-between;
+      color: #929bad;
+      font-size: .65rem;
+    }
+
+    .checkbox-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: .82rem;
+      cursor: pointer;
+    }
+
+    .check-item input {
+      margin-top: 4px;
+      accent-color: var(--blue);
+    }
+
+    .counter {
+      text-align: right;
+      color: #929bad;
+      font-size: .7rem;
+      margin-top: 4px;
+    }
+
+    .counter.warning {
+      color: var(--warning);
+    }
+
+    .counter.valid {
+      color: var(--success);
+    }
+
+    /* Payment */
+
+    .price-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 25px;
+      border-radius: var(--radius);
+      color: white;
+      background: linear-gradient(135deg, var(--navy-900), var(--navy-800));
+      margin-bottom: 22px;
+    }
+
+    .price-card small {
+      display: block;
+      color: rgba(255,255,255,.52);
+      margin-bottom: 5px;
+    }
+
+    .price {
+      font-family: "Manrope", sans-serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+    }
+
+    .payment-details {
+      padding: 21px;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 22px;
+    }
+
+    .payment-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: .85rem;
+    }
+
+    .payment-row:last-child {
+      border-bottom: 0;
+    }
+
+    .payment-row span:first-child {
+      color: var(--muted);
+    }
+
+    .payment-row strong {
+      text-align: right;
+      word-break: break-word;
+    }
+
+    .copy-payment {
+      margin-top: 12px;
+      width: 100%;
+    }
+
+    .upload-box {
+      border: 1.5px dashed #b8c5d7;
+      border-radius: var(--radius);
+      min-height: 180px;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transition: all var(--transition);
+      background: #fbfcfe;
+    }
+
+    .upload-box.dragover {
+      border-color: var(--blue);
+      background: #f1f6ff;
+      transform: scale(1.01);
+    }
+
+    .upload-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #edf3ff;
+      color: var(--blue);
+      margin-bottom: 12px;
+      font-size: 1.2rem;
+    }
+
+    .upload-box strong {
+      font-size: .92rem;
+      color: var(--navy-900);
+    }
+
+    .upload-box p {
+      font-size: .76rem;
+      color: var(--muted);
+      margin: 4px 0 12px;
+    }
+
+    .upload-button {
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: white;
+      color: var(--navy-900);
+      font-weight: 700;
+      font-size: .78rem;
+    }
+
+    #receiptInput {
+      display: none;
+    }
+
+    .file-preview {
+      display: none;
+      align-items: center;
+      gap: 13px;
+      width: 100%;
+      padding: 13px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-top: 15px;
+    }
+
+    .file-preview.show {
+      display: flex;
+    }
+
+    .file-icon {
+      width: 40px;
+      height: 40px;
+      flex: 0 0 40px;
+      display: grid;
+      place-items: center;
+      border-radius: 9px;
+      background: #eef3ff;
+      color: var(--blue);
+      font-weight: 800;
+      font-size: .7rem;
+    }
+
+    .file-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .file-info strong {
+      display: block;
+      font-size: .8rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .file-info span {
+      color: var(--muted);
+      font-size: .68rem;
+    }
+
+    .remove-file {
+      border: 0;
+      background: transparent;
+      color: var(--danger);
+      font-weight: 700;
+      font-size: .75rem;
+    }
+
+    .security-note {
+      padding: 12px 14px;
+      margin-top: 14px;
+      border-radius: 9px;
+      background: #fff9ed;
+      color: #72561d;
+      font-size: .74rem;
+    }
+
+    .terms {
+      display: grid;
+      gap: 11px;
+      margin-top: 22px;
+    }
+
+    .term {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      color: #536076;
+      font-size: .8rem;
+    }
+
+    .term input {
+      margin-top: 4px;
+      accent-color: var(--blue);
+    }
+
+    .form-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-top: 30px;
+      margin-top: 15px;
+      border-top: 1px solid var(--border);
+    }
+
+    .form-actions-right {
+      display: flex;
+      gap: 10px;
+    }
+
+    .required-count {
+      color: var(--muted);
+      font-size: .72rem;
+    }
+
+    /* =========================================================
+       REVIEW
+       ========================================================= */
+
+    .review-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .review-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .review-card.full {
+      grid-column: 1 / -1;
+    }
+
+    .review-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .review-card-head h4 {
+      font-family: "Manrope", sans-serif;
+      color: var(--navy-900);
+    }
+
+    .edit-btn {
+      border: 0;
+      background: transparent;
+      color: var(--blue);
+      font-size: .76rem;
+      font-weight: 700;
+    }
+
+    .review-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 7px 0;
+      font-size: .8rem;
+      border-bottom: 1px solid #f0f2f5;
+    }
+
+    .review-line:last-child {
+      border-bottom: 0;
+    }
+
+    .review-line span {
+      color: var(--muted);
+    }
+
+    .review-line strong {
+      text-align: right;
+      max-width: 65%;
+      overflow-wrap: anywhere;
+    }
+
+    /* =========================================================
+       SUCCESS
+       ========================================================= */
+
+    .success-screen {
+      display: none;
+      padding: 70px 40px;
+      text-align: center;
+    }
+
+    .success-screen.active {
+      display: block;
+      animation: stepIn .4s ease;
+    }
+
+    .success-check {
+      width: 76px;
+      height: 76px;
+      margin: 0 auto 24px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #e8f7f0;
+      color: var(--success);
+      font-size: 2rem;
+      font-weight: 800;
+      animation: successPop .5s ease;
+    }
+
+    @keyframes successPop {
+      0% { transform: scale(.5); opacity: 0; }
+      70% { transform: scale(1.1); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .success-screen h3 {
+      font-family: "Manrope", sans-serif;
+      color: var(--navy-900);
+      font-size: 2.2rem;
+      margin-bottom: 9px;
+    }
+
+    .success-screen > p {
+      color: var(--muted);
+      max-width: 540px;
+      margin: 0 auto 25px;
+    }
+
+    .registration-id {
+      display: inline-flex;
+      align-items: center;
+      gap: 13px;
+      padding: 13px 17px;
+      border: 1px dashed #bfc9d8;
+      border-radius: 10px;
+      background: #f8fafc;
+      margin-bottom: 20px;
+    }
+
+    .registration-id span {
+      color: var(--muted);
+      font-size: .74rem;
+    }
+
+    .registration-id strong {
+      font-family: "Manrope", sans-serif;
+      letter-spacing: .05em;
+      color: var(--navy-900);
+    }
+
+    .success-meta {
+      max-width: 500px;
+      margin: 0 auto 28px;
+      display: grid;
+      gap: 9px;
+      text-align: left;
+    }
+
+    .success-meta-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 11px 13px;
+      background: #fafbfd;
+      border-radius: 8px;
+      font-size: .8rem;
+    }
+
+    .success-meta-row span {
+      color: var(--muted);
+    }
+
+    .status-pending {
+      color: var(--warning);
+      font-weight: 700;
+    }
+
+    /* =========================================================
+       FAQ
+       ========================================================= */
+
+    .faq-wrap {
+      max-width: 820px;
+      margin: 50px auto 0;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-question {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      padding: 22px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      text-align: left;
+      color: var(--navy-900);
+      font-family: "Manrope", sans-serif;
+      font-weight: 700;
+      font-size: .98rem;
+    }
+
+    .faq-plus {
+      width: 28px;
+      height: 28px;
+      flex: 0 0 28px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--blue);
+      transition: transform var(--transition);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .3s ease;
+    }
+
+    .faq-answer p {
+      padding: 0 48px 22px 0;
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    .faq-item.open .faq-plus {
+      transform: rotate(45deg);
+    }
+
+    /* =========================================================
+       FOOTER
+       ========================================================= */
+
+    footer {
+      color: rgba(255,255,255,.65);
+      background: var(--navy-950);
+      padding: 70px 0 25px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 60px;
+      padding-bottom: 50px;
+    }
+
+    .footer-brand {
+      color: white;
+      font-family: "Manrope", sans-serif;
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      margin-bottom: 10px;
+    }
+
+    .footer-tagline {
+      color: var(--gold-light);
+      font-size: .82rem;
+      margin-bottom: 18px;
+    }
+
+    .footer-about {
+      max-width: 430px;
+      font-size: .82rem;
+      line-height: 1.8;
+    }
+
+    .footer-title {
+      color: white;
+      font-size: .8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      margin-bottom: 17px;
+    }
+
+    .footer-links {
+      display: grid;
+      gap: 9px;
+      font-size: .82rem;
+    }
+
+    .footer-links a:hover {
+      color: white;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.08);
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      font-size: .7rem;
+    }
+
+    .disclaimer {
+      max-width: 780px;
+      color: rgba(255,255,255,.4);
+      line-height: 1.7;
+    }
+
+    /* =========================================================
+       TOAST
+       ========================================================= */
+
+    .toast {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 3000;
+      max-width: 360px;
+      padding: 13px 17px;
+      border-radius: 10px;
+      color: white;
+      background: var(--navy-900);
+      box-shadow: 0 15px 40px rgba(0,0,0,.2);
+      font-size: .82rem;
+      transform: translateY(30px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all .3s ease;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .toast.success {
+      background: var(--success);
+    }
+
+    .toast.error {
+      background: var(--danger);
+    }
+
+    /* =========================================================
+       LOADING
+       ========================================================= */
+
+    .loading-spinner {
+      width: 17px;
+      height: 17px;
+      border: 2px solid currentColor;
+      border-right-color: transparent;
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* =========================================================
+       DRAFT MODAL
+       ========================================================= */
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 2500;
+      display: none;
+      place-items: center;
+      padding: 20px;
+      background: rgba(3,10,23,.68);
+      backdrop-filter: blur(7px);
+    }
+
+    .modal.show {
+      display: grid;
+    }
+
+    .modal-card {
+      width: min(100%, 450px);
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 30px 90px rgba(0,0,0,.25);
+      animation: stepIn .25s ease;
+    }
+
+    .modal-card h3 {
+      font-family: "Manrope", sans-serif;
+      color: var(--navy-900);
+      margin-bottom: 8px;
+    }
+
+    .modal-card p {
+      color: var(--muted);
+      font-size: .87rem;
+      margin-bottom: 22px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* =========================================================
+       RESPONSIVE
+       ========================================================= */
+
+    @media (max-width: 900px) {
+      .nav-links {
+        position: fixed;
+        top: 78px;
+        right: 20px;
+        left: 20px;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 18px;
+        border: 1px solid rgba(255,255,255,.1);
+        border-radius: 15px;
+        background: rgba(7,21,45,.98);
+        box-shadow: 0 20px 50px rgba(0,0,0,.25);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        padding: 12px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .hero-content {
+        width: 70%;
+      }
+
+      .hero-orbit {
+        right: -180px;
+        opacity: .55;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .benefits {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .container {
+        width: min(calc(100% - 28px), var(--container));
+      }
+
+      .section {
+        padding: 75px 0;
+      }
+
+      .hero {
+        min-height: 720px;
+      }
+
+      .hero-content {
+        width: 100%;
+        padding-top: 75px;
+      }
+
+      .hero-orbit {
+        width: 430px;
+        height: 430px;
+        right: -230px;
+        top: 55%;
+        opacity: .35;
+      }
+
+      .hero-stats {
+        position: absolute;
+        bottom: 20px;
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .hero-stat {
+        padding: 10px 9px;
+      }
+
+      .hero-stat strong {
+        font-size: .9rem;
+      }
+
+      .hero-stat span {
+        font-size: .62rem;
+      }
+
+      .benefits,
+      .event-grid,
+      .form-grid,
+      .review-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .choice-grid.three,
+      .level-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .checkbox-list,
+      .radio-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-area {
+        padding: 25px 18px;
+      }
+
+      .registration-top {
+        padding: 22px 14px;
+      }
+
+      .steps {
+        gap: 0;
+      }
+
+      .step-label {
+        display: none;
+      }
+
+      .step-number {
+        width: 28px;
+        height: 28px;
+        font-size: .67rem;
+      }
+
+      .progress-line {
+        margin-inline: 14px;
+      }
+
+      .form-actions {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .form-actions-right {
+        width: 100%;
+      }
+
+      .form-actions-right .btn {
+        flex: 1;
+      }
+
+      .price-card {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+      }
+
+      .about-card {
+        padding: 30px;
+      }
+
+      .success-screen {
+        padding: 55px 20px;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .hero h1 {
+        font-size: 3rem;
+      }
+
+      .hero-stats {
+        left: 8px;
+        right: 8px;
+      }
+
+      .hero-stat {
+        border-left: 0;
+      }
+
+      .hero-stat strong {
+        font-size: .78rem;
+      }
+
+      .choice-grid.three,
+      .level-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- =========================================================
+       HEADER
+       ========================================================= -->
+
+  <header class="header" id="header">
+    <div class="container nav">
+      <a href="#home" class="brand" aria-label="Khujand MUN home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>KHUJAND MUN</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#event">Event</a>
+        <a href="#faq">FAQ</a>
+        <a href="#register" class="nav-register">Register</a>
+      </nav>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       HERO
+       ========================================================= -->
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content">
+          <div class="eyebrow">Youth • Diplomacy • Dialogue</div>
+
+          <h1>KHUJAND<br>MUN</h1>
+
+          <div class="hero-subtitle">
+            Model United Nations Conference
+          </div>
+
+          <p class="hero-tagline">
+            Your voice. Your country. Your position.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#register" class="btn btn-primary">Register now →</a>
+            <a href="#about" class="btn btn-secondary">Learn more</a>
+          </div>
+        </div>
+
+        <div class="hero-orbit" aria-hidden="true">
+          <div class="globe"></div>
+          <div class="orbit-dot"></div>
+        </div>
+
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <strong id="heroFee">100 TJS</strong>
+            <span>Participation fee</span>
+          </div>
+          <div class="hero-stat">
+            <strong>MUN</strong>
+            <span>Diplomatic simulation</span>
+          </div>
+          <div class="hero-stat">
+            <strong>Certificate</strong>
+            <span>Participation certificate</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         ABOUT
+         ======================================================= -->
+
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="about-card">
+          <div class="about-number">01</div>
+          <h3>Enter the room where ideas matter.</h3>
+          <p>
+            Khujand MUN creates an educational environment where young people
+            can practice diplomacy, communication and international dialogue.
+          </p>
+        </div>
+
+        <div class="about-copy">
+          <div class="section-label">About the conference</div>
+          <h2 class="section-title">What is Khujand MUN?</h2>
+
+          <p>
+            Khujand MUN is an educational Model United Nations simulation.
+            Participants represent countries, take part in committee sessions,
+            deliver speeches, discuss international issues and negotiate
+            solutions with other delegates.
+          </p>
+
+          <p>
+            Beyond formal debate, the conference is an opportunity to develop
+            public speaking, English communication, leadership, teamwork and
+            critical thinking while meeting other motivated young people.
+          </p>
+
+          <div class="notice">
+            <strong>Country assignment:</strong>
+            Countries are assigned by the organizers. Participants cannot
+            guarantee or reserve a specific country in advance.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         WHY PARTICIPATE
+         ======================================================= -->
+
+    <section class="section" id="experience" style="background:#f7f8fb;">
+      <div class="container">
+        <div class="center-heading">
+          <div class="section-label">The experience</div>
+          <h2 class="section-title">Why participate?</h2>
+          <p class="section-copy" style="margin:auto;">
+            Build practical skills in an environment designed around
+            communication, diplomacy and collaboration.
+          </p>
+        </div>
+
+        <div class="benefits">
+          <article class="benefit">
+            <div class="benefit-icon">01</div>
+            <h3>Public Speaking</h3>
+            <p>Develop confidence and structure when speaking in front of an audience.</p>
+          </article>
+
+          <article class="benefit">
+            <div class="benefit-icon">02</div>
+            <h3>Diplomacy</h3>
+            <p>Practice negotiation, argumentation and diplomatic thinking.</p>
+          </article>
+
+          <article class="benefit">
+            <div class="benefit-icon">03</div>
+            <h3>Leadership</h3>
+            <p>Strengthen initiative, responsibility and collaborative leadership.</p>
+          </article>
+
+          <article class="benefit">
+            <div class="benefit-icon">04</div>
+            <h3>English</h3>
+            <p>Use English communication skills in an international-style setting.</p>
+          </article>
+
+          <article class="benefit">
+            <div class="benefit-icon">05</div>
+            <h3>Networking</h3>
+            <p>Meet students and young people with similar interests and ambitions.</p>
+          </article>
+
+          <article class="benefit">
+            <div class="benefit-icon">06</div>
+            <h3>Certificate</h3>
+            <p>Participants meeting event requirements receive a certificate issued by the organizers.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         EVENT DETAILS
+         ======================================================= -->
+
+    <section class="section event-section" id="event">
+      <div class="container">
+        <div class="section-label">Event information</div>
+        <h2 class="section-title">Event details</h2>
+
+        <div class="event-grid">
+          <div class="event-item">
+            <span>Date</span>
+            <strong id="eventDate">[УКАЖИТЕ ДАТУ]</strong>
+          </div>
+
+          <div class="event-item">
+            <span>Location</span>
+            <strong id="eventLocation">Khujand, Tajikistan</strong>
+          </div>
+
+          <div class="event-item">
+            <span>Format</span>
+            <strong>Offline</strong>
+          </div>
+
+          <div class="event-item">
+            <span>Participation fee</span>
+            <strong id="eventFee">100 TJS</strong>
+          </div>
+
+          <div class="event-item">
+            <span>Registration deadline</span>
+            <strong id="eventDeadline">3 August [YEAR]</strong>
+          </div>
+
+          <div class="event-item">
+            <span>Certificate</span>
+            <strong>Certificate of participation</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         REGISTRATION
+         ======================================================= -->
+
+    <section class="section registration-section" id="register">
+      <div class="container">
+        <div class="center-heading">
+          <div class="section-label">Registration</div>
+          <h2 class="section-title">Join Khujand MUN</h2>
+          <p class="section-copy" style="margin:auto;">
+            Complete the application step by step. Your progress is saved
+            locally in your browser.
+          </p>
+        </div>
+
+        <div class="registration-shell">
+
+          <!-- Progress -->
+          <div class="registration-top" id="registrationTop">
+            <div class="steps">
+              <div class="step active" data-step-indicator="1">
+                <div class="step-number">01</div>
+                <div class="step-label">Personal</div>
+              </div>
+              <div class="step" data-step-indicator="2">
+                <div class="step-number">02</div>
+                <div class="step-label">Education</div>
+              </div>
+              <div class="step" data-step-indicator="3">
+                <div class="step-number">03</div>
+                <div class="step-label">Skills</div>
+              </div>
+              <div class="step" data-step-indicator="4">
+                <div class="step-number">04</div>
+                <div class="step-label">Experience</div>
+              </div>
+              <div class="step" data-step-indicator="5">
+                <div class="step-number">05</div>
+                <div class="step-label">Motivation</div>
+              </div>
+              <div class="step" data-step-indicator="6">
+                <div class="step-number">06</div>
+                <div class="step-label">Payment</div>
+              </div>
+              <div class="step" data-step-indicator="7">
+                <div class="step-number">07</div>
+                <div class="step-label">Review</div>
+              </div>
+            </div>
+
+            <div class="progress-line" aria-hidden="true">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+          </div>
+
+          <div class="form-area" id="formArea">
+
+            <!-- =================================================
+                 STEP 1
+                 ================================================= -->
+
+            <div class="form-step active" data-step="1">
+              <div class="form-heading">
+                <h3>Personal Information</h3>
+                <p>Tell us a little about yourself.</p>
+              </div>
+
+              <div class="form-grid">
+
+                <div class="form-group">
+                  <label class="form-label" for="firstName">
+                    First name <span class="required">*</span>
+                  </label>
+                  <input class="input" id="firstName" name="firstName" type="text" autocomplete="given-name">
+                  <div class="field-error"></div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="lastName">
+                    Last name <span class="required">*</span>
+                  </label>
+                  <input class="input" id="lastName" name="lastName" type="text" autocomplete="family-name">
+                  <div class="field-error"></div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="birthDate">
+                    Date of birth <span class="required">*</span>
+                  </label>
+                  <input class="input" id="birthDate" name="birthDate" type="date">
+                  <div class="field-error"></div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="age">Age</label>
+                  <input class="input" id="age" name="age" type="number" readonly placeholder="Calculated automatically">
+                  <div class="field-error"></div>
+                </div>
+
+                <div class="form-group full">
+                  <label class="form-label">Gender</label>
+                  <div class="choice-grid three">
+                    <div class="choice">
+                      <input type="radio" id="genderMale" name="gender" value="Male">
+                      <label for="genderMale">Male</label>
+                    </div>
+                    <div class="choice">
+                      <input type="radio" id="genderFemale" name="gender" value="Female">
+                      <label for="genderFemale">Female</label>
+                    </div>
+                    <div class="choice">
+                      <input type="radio" id="genderPrefer" name="gender" value="Prefer not to say">
+                      <label for="genderPrefer">Prefer not to say</label>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="phone">
+                    Phone number <span class="required">*</span>
+                  </label>
+                  <input class="input" id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+992 XX XXX XX XX">
+                  <div class="field-error"></div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="telegram">Telegram username</label>
+                  <input class="input" id="telegram" name="telegram" type="text" placeholder="@username">
+                  <div class="field-error"></div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="email">
+                    Email <span class="required">*</span>
+                  </label>
+                  <input class="input" id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com">
+                  <div class="field-error"></div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="city">
+                    City <span class="required">*</span>
+                  </label>
+                  <select class="select" id="city" name="city">
+                    <option value="">Select city</option>
+                    <option>Khujand</option>
+                    <option>Dushanbe</option>
+                    <option>Istaravshan</option>
+                    <option>Panjakent</option>
+                    <option>Tursunzoda</option>
+                    <option>Other</option>
+                  </select>
+                  <div class="field-error"></div>
+                </div>
+
+                <div class="form-group full" id="otherCityGroup" style="display:none;">
+                  <label class="form-label" for="otherCity">
+                    Other city <span class="required">*</span>
+                  </label>
+                  <input class="input" id="otherCity" type="text" placeholder="Enter your city">
+                  <div class="field-error"></div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- =================================================
+                 STEP 2
+                 ================================================= -->
+
+            <div class="form-step" data-step="2">
+              <div class="form-heading">
+                <h3>Education</h3>
+                <p>Tell us about your current educational background.</p>
+              </div>
+
+              <div class="form-grid">
+
+                <div class="form-group full">
+                  <label class="form-label">
+                    Current status <span class="required">*</span>
+                  </label>
+
+                  <div class="choice-grid">
+                    <div class="choice">
+                      <input type="radio" id="statusSchool" name="educationStatus" value="School student">
+                      <label for="statusSchool">School student</label>
+                    </div>
+                    <div class="choice">
+                      <input type="radio" id="statusUniversity" name="educationStatus" value="University student">
+                      <label for="statusUniversity">University student</label>
+                    </div>
+                    <div class="choice">
+                      <input type="radio" id="statusGraduate" name="educationStatus" value="Graduate">
+                      <label for="statusGraduate">Graduate</label>
+                    </div>
+                    <div class="choice">
+                      <input type="radio" id="statusOther" name="educationStatus" value="Other">
+                      <label for="statusOther">Other</label>
+                    </div>
+                  </div>
+                  <div class="field-error" id="educationStatusError"></div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="institution">
+                    School / University <span class="required">*</span>
+                  </label>
+                  <input class="input" id="institution" type="text">
+                  <div class="field-error"></div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="grade">Grade / Course</label>
+                  <input class="input" id="grade" type="text" placeholder="e.g. Grade 11 / Year 2">
+                  <div class="field-error"></div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="faculty">Faculty / Major</label>
+                  <input class="input" id="faculty" type="text" placeholder="e.g. International Relations">
+                  <div class="field-error"></div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="educationCity">Educational institution city</label>
+                  <input class="input" id="educationCity" type="text">
+                  <div class="field-error"></div>
+                </div>
+
+                <div class="form-group full">
+                  <label class="form-label" for="source">
+                    How did you hear about Khujand MUN?
+                  </label>
+                  <select class="select" id="source">
+                    <option value="">Select an option</option>
+                    <option>Instagram</option>
+                    <option>Telegram</option>
+                    <option>Friend</option>
+                    <option>University / School</option>
+                    <option>Advertisement</option>
+                    <option>Other</option>
+                  </select>
+                  <div class="field-error"></div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- =================================================
+                 STEP 3
+                 ================================================= -->
+
+            <div class="form-step" data-step="3">
+              <div class="form-heading">
+                <h3>English & Skills</h3>
+                <p>There is no perfect answer. We simply want to understand your current level.</p>
+              </div>
+
+              <div class="english-card">
+                <div class="english-card-title">
+                  What is your English level? <span class="required">*</span>
+                </div>
+
+                <div class="level-grid">
+                  <div class="choice">
+                    <input type="radio" id="levelA1" name="englishLevel" value="A1 — Beginner">
+                    <label for="levelA1">
+                      <span class="level-code">A1</span>
+                      <span class="level-name">Beginner</span>
+                    </label>
+                  </div>
+
+                  <div class="choice">
+                    <input type="radio" id="levelA2" name="englishLevel" value="A2 — Elementary">
+                    <label for="levelA2">
+                      <span class="level-code">A2</span>
+                      <span class="level-name">Elementary</span>
+                    </label>
+                  </div>
+
+                  <div class="choice">
+                    <input type="radio" id="levelB1" name="englishLevel" value="B1 — Intermediate">
+                    <label for="levelB1">
+                      <span class="level-code">B1</span>
+                      <span class="level-name">Intermediate</span>
+                    </label>
+                  </div>
+
+                  <div class="choice">
+                    <input type="radio" id="levelB2" name="englishLevel" value="B2 — Upper-Intermediate">
+                    <label for="levelB2">
+                      <span class="level-code">B2</span>
+                      <span class="level-name">Upper-Intermediate</span>
+                    </label>
+                  </div>
+
+                  <div class="choice">
+                    <input type="radio" id="levelC1" name="englishLevel" value="C1 — Advanced">
+                    <label for="levelC1">
+                      <span class="level-code">C1</span>
+                      <span class="level-name">Advanced</span>
+                    </label>
+                  </div>
+
+                  <div class="choice">
+                    <input type="radio" id="levelC2" name="englishLevel" value="C2 — Proficiency">
+                    <label for="levelC2">
+                      <span class="level-code">C2</span>
+                      <span class="level-name">Proficiency</span>
+                    </label>
+                  </div>
+
+                  <div class="choice">
+                    <input type="radio" id="levelUnsure" name="englishLevel" value="Not sure">
+                    <label for="levelUnsure">
+                      <span class="level-code">?</span>
+                      <span class="level-name">Not sure</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="field-error" id="englishLevelError"></div>
+              </div>
+
+              <div class="english-card">
+                <div class="english-card-title">Rate your English skills</div>
+
+                <div class="slider-row">
+                  <div class="slider-head">
+                    <span>Speaking</span>
+                    <span class="slider-value" data-output="speaking">3 / 5 — Good</span>
+                  </div>
+                  <input class="range" type="range" min="1" max="5" value="3" data-skill="speaking">
+                  <div class="range-labels"><span>Needs work</span><span>Strong</span></div>
+                </div>
+
+                <div class="slider-row">
+                  <div class="slider-head">
+                    <span>Listening</span>
+                    <span class="slider-value" data-output="listening">3 / 5 — Good</span>
+                  </div>
+                  <input class="range" type="range" min="1" max="5" value="3" data-skill="listening">
+                  <div class="range-labels"><span>Needs work</span><span>Strong</span></div>
+                </div>
+
+                <div class="slider-row">
+                  <div class="slider-head">
+                    <span>Reading</span>
+                    <span class="slider-value" data-output="reading">3 / 5 — Good</span>
+                  </div>
+                  <input class="range" type="range" min="1" max="5" value="3" data-skill="reading">
+                  <div class="range-labels"><span>Needs work</span><span>Strong</span></div>
+                </div>
+
+                <div class="slider-row">
+                  <div class="slider-head">
+                    <span>Writing</span>
+                    <span class="slider-value" data-output="writing">3 / 5 — Good</span>
+                  </div>
+                  <input class="range" type="range" min="1" max="5" value="3" data-skill="writing">
+                  <div class="range-labels"><span>Needs work</span><span>Strong</span></div>
+                </div>
+
+                <div class="slider-row">
+                  <div class="slider-head">
+                    <span>Grammar</span>
+                    <span class="slider-value" data-output="grammar">3 / 5 — Good</span>
+                  </div>
+                  <input class="range" type="range" min="1" max="5" value="3" data-skill="grammar">
+                  <div class="range-labels"><span>Needs work</span><span>Strong</span></div>
+                </div>
+
+                <div class="slider-row">
+                  <div class="slider-head">
+                    <span>Vocabulary</span>
+                    <span class="slider-value" data-output="vocabulary">3 / 5 — Good</span>
+                  </div>
+                  <input class="range" type="range" min="1" max="5" value="3" data-skill="vocabulary">
+                  <div class="range-labels"><span>Needs work</span><span>Strong</span></div>
+                </div>
+
+                <div class="slider-row" style="margin-bottom:0;">
+                  <div class="slider-head">
+                    <span>Public speaking</span>
+                    <span class="slider-value" data-output="publicSpeaking">3 / 5 — Good</span>
+                  </div>
+                  <input class="range" type="range" min="1" max="5" value="3" data-skill="publicSpeaking">
+                  <div class="range-labels"><span>Needs work</span><span>Strong</span></div>
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <div class="form-group full">
+                  <label class="form-label">Can you comfortably communicate in English?</label>
+                  <div class="choice-grid">
+                    <div class="choice">
+                      <input type="radio" id="confidence1" name="communicationConfidence" value="Yes, confidently">
+                      <label for="confidence1">Yes, confidently</label>
+                    </div>
+                    <div class="choice">
+                      <input type="radio" id="confidence2" name="communicationConfidence" value="Mostly yes">
+                      <label for="confidence2">Mostly yes</label>
+                    </div>
+                    <div class="choice">
+                      <input type="radio" id="confidence3" name="communicationConfidence" value="I can communicate but need practice">
+                      <label for="confidence3">I can communicate but need practice</label>
+                    </div>
+                    <div class="choice">
+                      <input type="radio" id="confidence4" name="communicationConfidence" value="I understand English better than I speak">
+                      <label for="confidence4">I understand English better than I speak</label>
+                    </div>
+                    <div class="choice">
+                      <input type="radio" id="confidence5" name="communicationConfidence" value="Not yet">
+                      <label for="confidence5">Not yet</label>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Have you participated in English-speaking events?</label>
+                  <div class="choice-grid">
+                    <div class="choice">
+                      <input type="radio" id="eventsYes" name="englishEventsAnswer" value="Yes">
+                      <label for="eventsYes">Yes</label>
+                    </div>
+                    <div class="choice">
+                      <input type="radio" id="eventsNo" name="englishEventsAnswer" value="No">
+                      <label for="eventsNo">No</label>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-group" id="englishEventsGroup" style="display:none;">
+                  <label class="form-label" for="englishEvents">What kind of events?</label>
+                  <textarea class="textarea" id="englishEvents" placeholder="MUN, debate, conference, presentation..."></textarea>
+                  <div class="field-error"></div>
+                </div>
+
+                <div class="form-group full">
+                  <label class="form-label">Have you ever given a speech in English?</label>
+                  <div class="choice-grid">
+                    <div class="choice">
+                      <input type="radio" id="speechFrequently" name="englishSpeechExperience" value="Frequently">
+                      <label for="speechFrequently">Frequently</label>
+                    </div>
+                    <div class="choice">
+                      <input type="radio" id="speechSometimes" name="englishSpeechExperience" value="Sometimes">
+                      <label for="speechSometimes">Sometimes</label>
+                    </div>
+                    <div class="choice">
+                      <input type="radio" id="speechOnce" name="englishSpeechExperience" value="Once or twice">
+                      <label for="speechOnce">Once or twice</label>
+                    </div>
+                    <div class="choice">
+                      <input type="radio" id="speechNever" name="englishSpeechExperience" value="Never">
+                      <label for="speechNever">Never</label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- =================================================
+                 STEP 4
+                 ================================================= -->
+
+            <div class="form-step" data-step="4">
+              <div class="form-heading">
+                <h3>MUN & Experience</h3>
+                <p>Experience is not required. Beginners are welcome.</p>
+              </div>
+
+              <div class="form-grid">
+
+                <div class="form-group full">
+                  <label class="form-label">Have you participated in MUN before?</label>
+                  <div class="choice-grid">
+                    <div class="choice">
+                      <input type="radio" id="munYes" name="mun" value="Yes">
+                      <label for="munYes">Yes</label>
+                    </div>
+                    <div class="choice">
+                      <input type="radio" id="munNo" name="mun" value="No">
+                      <label for="munNo">No</label>
+                    </div>
+                  </div>
+                </div>
+
+                <div id="munDetails" class="form-group full" style="display:none;">
+                  <div class="form-grid">
+                    <div class="form-group">
+                      <label class="form-label" for="conferences">Number of MUN conferences</label>
+                      <input class="input" id="conferences" type="number" min="0">
+                    </div>
+
+                    <div class="form-group">
+                      <label class="form-label" for="committees">Previous committees</label>
+                      <input class="input" id="committees" type="text">
+                    </div>
+
+                    <div class="form-group">
+                      <label class="form-label" for="countries">Countries represented</label>
+                      <input class="input" id="countries" type="text">
+                    </div>
+
+                    <div class="form-group">
+                      <label class="form-label" for="awards">Awards received</label>
+                      <input class="input" id="awards" type="text">
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Debate experience</label>
+                  <select class="select" id="debate">
+                    <option value="">Select</option>
+                    <option>None</option>
+                    <option>Beginner</option>
+                    <option>Some experience</option>
+                    <option>Experienced</option>
+                    <option>Competitive</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Public speaking experience</label>
+                  <select class="select" id="publicSpeaking">
+                    <option value="">Select</option>
+                    <option>None</option>
+                    <option>Beginner</option>
+                    <option>Intermediate</option>
+                    <option>Advanced</option>
+                  </select>
+                </div>
+
+                <div class="form-group full">
+                  <label class="form-label">Leadership experience</label>
+
+                  <div class="checkbox-list">
+                    <label class="check-item">
+                      <input type="checkbox" name="leadership" value="Student council">
+                      <span>Student council</span>
+                    </label>
+
+                    <label class="check-item">
+                      <input type="checkbox" name="leadership" value="Club leadership">
+                      <span>Club leadership</span>
+                    </label>
+
+                    <label class="check-item">
+                      <input type="checkbox" name="leadership" value="Volunteer projects">
+                      <span>Volunteer projects</span>
+                    </label>
+
+                    <label class="check-item">
+                      <input type="checkbox" name="leadership" value="Event organization">
+                      <span>Event organization</span>
+                    </label>
+
+                    <label class="check-item">
+                      <input type="checkbox" name="leadership" value="Team leadership">
+                      <span>Team leadership</span>
+                    </label>
+
+                    <label class="check-item">
+                      <input type="checkbox" name="leadership" value="NGO / youth organization">
+                      <span>NGO / youth organization</span>
+                    </label>
+
+                    <label class="check-item">
+                      <input type="checkbox" name="leadership" value="Other">
+                      <span>Other</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="form-group full">
+                  <label class="form-label" for="leadershipDescription">
+                    Tell us briefly about your leadership experience.
+                  </label>
+                  <textarea class="textarea" id="leadershipDescription"></textarea>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- =================================================
+                 STEP 5
+                 ================================================= -->
+
+            <div class="form-step" data-step="5">
+              <div class="form-heading">
+                <h3>Motivation & Preferences</h3>
+                <p>Tell us what brings you to Khujand MUN.</p>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="whyJoin">
+                  Why do you want to participate in Khujand MUN?
+                  <span class="required">*</span>
+                </label>
+
+                <textarea
+                  class="textarea"
+                  id="whyJoin"
+                  minlength="100"
+                  maxlength="1500"
+                  placeholder="Tell us what motivates you to participate..."
+                ></textarea>
+
+                <div class="counter" id="whyJoinCounter">0 / 1500 characters · minimum 100</div>
+                <div class="field-error"></div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="expectations">
+                  What do you expect to gain from this experience?
+                  <span class="required">*</span>
+                </label>
+
+                <textarea
+                  class="textarea"
+                  id="expectations"
+                  maxlength="1000"
+                  placeholder="Skills, knowledge, confidence, networking..."
+                ></textarea>
+
+                <div class="counter" id="expectationsCounter">0 / 1000 characters</div>
+                <div class="field-error"></div>
+              </div>
+
+              <div class="form-grid">
+                <div class="form-group full">
+                  <label class="form-label" for="skillToImprove">
+                    What personal skill would you most like to improve?
+                    <span class="required">*</span>
+                  </label>
+
+                  <select class="select" id="skillToImprove">
+                    <option value="">Select a skill</option>
+                    <option>English</option>
+                    <option>Public speaking</option>
+                    <option>Leadership</option>
+                    <option>Negotiation</option>
+                    <option>Critical thinking</option>
+                    <option>Teamwork</option>
+                    <option>Confidence</option>
+                    <option>Diplomacy</option>
+                  </select>
+                  <div class="field-error"></div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="committee1">1st committee preference</label>
+                  <select class="select" id="committee1">
+                    <option value="">Select</option>
+                    <option>General Assembly</option>
+                    <option>Security Council</option>
+                    <option>Human Rights Council</option>
+                    <option>ECOSOC</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="committee2">2nd committee preference</label>
+                  <select class="select" id="committee2">
+                    <option value="">Select</option>
+                    <option>General Assembly</option>
+                    <option>Security Council</option>
+                    <option>Human Rights Council</option>
+                    <option>ECOSOC</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="committee3">3rd committee preference</label>
+                  <select class="select" id="committee3">
+                    <option value="">Select</option>
+                    <option>General Assembly</option>
+                    <option>Security Council</option>
+                    <option>Human Rights Council</option>
+                    <option>ECOSOC</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="notice">
+                <strong>Important:</strong>
+                Committee and country assignments are determined by the organizers.
+                Participants cannot guarantee or reserve a specific country in advance.
+              </div>
+            </div>
+
+            <!-- =================================================
+                 STEP 6
+                 ================================================= -->
+
+            <div class="form-step" data-step="6">
+              <div class="form-heading">
+                <h3>Payment</h3>
+                <p>Complete the participation payment and upload your receipt.</p>
+              </div>
+
+              <div class="price-card">
+                <div>
+                  <small>Participation fee</small>
+                  <div class="price" id="paymentPrice">100 TJS</div>
+                </div>
+                <div style="color:rgba(255,255,255,.55);font-size:.78rem;">
+                  One-time event participation fee
+                </div>
+              </div>
+
+              <div class="payment-details">
+                <div class="payment-row">
+                  <span>Recipient</span>
+                  <strong id="paymentRecipient">[PAYMENT RECIPIENT]</strong>
+                </div>
+
+                <div class="payment-row">
+                  <span>Bank / Payment system</span>
+                  <strong id="paymentMethod">[PAYMENT METHOD]</strong>
+                </div>
+
+                <div class="payment-row">
+                  <span>Account / Phone</span>
+                  <strong id="paymentDetails">[PAYMENT DETAILS]</strong>
+                </div>
+
+                <button type="button" class="btn btn-outline copy-payment" id="copyPayment">
+                  Copy payment details
+                </button>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">
+                  Upload payment receipt <span class="required">*</span>
+                </label>
+
+                <div class="upload-box" id="uploadBox">
+                  <div class="upload-icon">↑</div>
+                  <strong>Drag your receipt here</strong>
+                  <p>JPG, JPEG, PNG, WEBP or PDF · Maximum file size: 5 MB</p>
+
+                  <label class="upload-button" for="receiptInput">
+                    Choose file
+                  </label>
+
+                  <input
+                    id="receiptInput"
+                    type="file"
+                    accept=".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf"
+                  >
+
+                  <div class="file-preview" id="filePreview">
+                    <div class="file-icon" id="fileIcon">FILE</div>
+                    <div class="file-info">
+                      <strong id="fileName">filename</strong>
+                      <span id="fileSize">0 KB</span>
+                    </div>
+                    <button type="button" class="remove-file" id="removeFile">Remove</button>
+                  </div>
+                </div>
+
+                <div class="field-error" id="receiptError"></div>
+
+                <div class="security-note">
+                  <strong>Security notice:</strong>
+                  Do not upload passwords, card numbers, PINs, CVV codes or other sensitive financial information.
+                </div>
+              </div>
+
+              <div class="terms">
+                <label class="term">
+                  <input type="checkbox" id="paymentConfirmed">
+                  <span>
+                    I confirm that I have paid the participation fee of
+                    <strong id="paymentConfirmationAmount">100 TJS</strong>
+                    and uploaded the correct payment receipt.
+                  </span>
+                </label>
+                <div class="field-error" id="paymentConfirmedError"></div>
+
+                <label class="term">
+                  <input type="checkbox" id="infoAccurate">
+                  <span>I confirm that the information provided is accurate.</span>
+                </label>
+                <div class="field-error" id="infoAccurateError"></div>
+
+                <label class="term">
+                  <input type="checkbox" id="eventRules">
+                  <span>I agree to the event rules.</span>
+                </label>
+                <div class="field-error" id="eventRulesError"></div>
+
+                <label class="term">
+                  <input type="checkbox" id="assignmentRules">
+                  <span>I understand that country and committee assignments are determined by the organizers.</span>
+                </label>
+                <div class="field-error" id="assignmentRulesError"></div>
+
+                <label class="term">
+                  <input type="checkbox" id="certificateNotice">
+                  <span>
+                    I understand that the certificate is issued by the event organizers
+                    and is not an official United Nations certificate.
+                  </span>
+                </label>
+                <div class="field-error" id="certificateNoticeError"></div>
+              </div>
+
+              <p class="help-text" style="margin-top:20px;">
+                Your information will be used only for event registration,
+                participant communication and organizational purposes.
+              </p>
+            </div>
+
+            <!-- =================================================
+                 STEP 7 — REVIEW
+                 ================================================= -->
+
+            <div class="form-step" data-step="7">
+              <div class="form-heading">
+                <h3>Review your application</h3>
+                <p>Check your information before submitting the application.</p>
+              </div>
+
+              <div class="review-grid">
+
+                <div class="review-card">
+                  <div class="review-card-head">
+                    <h4>Personal information</h4>
+                    <button type="button" class="edit-btn" data-edit-step="1">Edit</button>
+                  </div>
+                  <div id="reviewPersonal"></div>
+                </div>
+
+                <div class="review-card">
+                  <div class="review-card-head">
+                    <h4>Education</h4>
+                    <button type="button" class="edit-btn" data-edit-step="2">Edit</button>
+                  </div>
+                  <div id="reviewEducation"></div>
+                </div>
+
+                <div class="review-card">
+                  <div class="review-card-head">
+                    <h4>English & Skills</h4>
+                    <button type="button" class="edit-btn" data-edit-step="3">Edit</button>
+                  </div>
+                  <div id="reviewEnglish"></div>
+                </div>
+
+                <div class="review-card">
+                  <div class="review-card-head">
+                    <h4>Experience</h4>
+                    <button type="button" class="edit-btn" data-edit-step="4">Edit</button>
+                  </div>
+                  <div id="reviewExperience"></div>
+                </div>
+
+                <div class="review-card full">
+                  <div class="review-card-head">
+                    <h4>Motivation & Preferences</h4>
+                    <button type="button" class="edit-btn" data-edit-step="5">Edit</button>
+                  </div>
+                  <div id="reviewMotivation"></div>
+                </div>
+
+                <div class="review-card full">
+                  <div class="review-card-head">
+                    <h4>Payment</h4>
+                    <button type="button" class="edit-btn" data-edit-step="6">Edit</button>
+                  </div>
+                  <div id="reviewPayment"></div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- =================================================
+                 FORM ACTIONS
+                 ================================================= -->
+
+            <div class="form-actions" id="formActions">
+              <div class="required-count" id="requiredCount"></div>
+
+              <div class="form-actions-right">
+                <button type="button" class="btn btn-outline" id="prevBtn" style="display:none;">
+                  ← Previous
+                </button>
+
+                <button type="button" class="btn btn-primary" id="nextBtn">
+                  Continue →
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- ===================================================
+               SUCCESS SCREEN
+               =================================================== -->
+
+          <div class="success-screen" id="successScreen">
+            <div class="success-check">✓</div>
+
+            <h3>Application received</h3>
+
+            <p>
+              Thank you for registering for Khujand MUN.
+              Your application has been prepared and saved locally in this browser.
+            </p>
+
+            <div class="registration-id">
+              <span>Registration ID</span>
+              <strong id="successRegistrationId">KMUN-2026-00000</strong>
+            </div>
+
+            <div class="success-meta">
+              <div class="success-meta-row">
+                <span>Name</span>
+                <strong id="successName">—</strong>
+              </div>
+
+              <div class="success-meta-row">
+                <span>Email</span>
+                <strong id="successEmail">—</strong>
+              </div>
+
+              <div class="success-meta-row">
+                <span>Payment status</span>
+                <strong>Submitted</strong>
+              </div>
+
+              <div class="success-meta-row">
+                <span>Application status</span>
+                <strong class="status-pending">Pending verification</strong>
+              </div>
+            </div>
+
+            <div class="hero-actions" style="justify-content:center;">
+              <button type="button" class="btn btn-primary" id="copyRegistrationId">
+                Copy Registration ID
+              </button>
+
+              <button type="button" class="btn btn-outline" id="downloadSummary">
+                Download application summary
+              </button>
+            </div>
+
+            <p style="font-size:.72rem;margin-top:22px;">
+              Demo/local mode is active. No server database submission has been claimed.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         FAQ
+         ======================================================= -->
+
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="center-heading">
+          <div class="section-label">Questions</div>
+          <h2 class="section-title">Frequently asked questions</h2>
+        </div>
+
+        <div class="faq-wrap">
+
+          <div class="faq-item">
+            <button class="faq-question" type="button">
+              <span>Can I choose my country?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                No. Countries are assigned by the organizers.
+                Participants cannot guarantee or reserve a specific country in advance.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" type="button">
+              <span>Is the United Nations an official partner?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                No. Khujand MUN is an independent educational simulation
+                and is not affiliated with or endorsed by the United Nations.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" type="button">
+              <span>How much is participation?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>The participation fee is 100 TJS.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" type="button">
+              <span>Will I receive a certificate?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Participants who meet the event requirements will receive
+                a certificate issued by the organizers.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" type="button">
+              <span>Can beginners participate?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Yes. Previous MUN experience is not required.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" type="button">
+              <span>Do I need excellent English?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                No. Participants with different English levels can participate,
+                but basic English communication skills are recommended.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+
+  <footer>
+    <div class="container">
+
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">KHUJAND MUN</div>
+          <div class="footer-tagline">Youth. Diplomacy. Dialogue.</div>
+          <p class="footer-about">
+            An independent educational Model United Nations simulation
+            created to give young people an opportunity to practice diplomacy,
+            communication, leadership and international dialogue.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-title">Explore</div>
+          <div class="footer-links">
+            <a href="#about">About</a>
+            <a href="#experience">Experience</a>
+            <a href="#event">Event</a>
+            <a href="#register">Registration</a>
+            <a href="#faq">FAQ</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="footer-title">Connect</div>
+          <div class="footer-links">
+            <a href="#" aria-label="Instagram placeholder">Instagram</a>
+            <a href="#" aria-label="Telegram placeholder">Telegram</a>
+            <a href="mailto:contact@example.com">Contact</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="disclaimer">
+          Khujand MUN is an independent educational simulation of the United Nations.
+          It is not affiliated with, sponsored by, or endorsed by the United Nations.
+        </div>
+
+        <div>
+          © 2026 Khujand MUN. All rights reserved.
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Draft modal -->
+  <div class="modal" id="draftModal" role="dialog" aria-modal="true" aria-labelledby="draftTitle">
+    <div class="modal-card">
+      <h3 id="draftTitle">Unfinished application found</h3>
+      <p>
+        We found an unfinished application saved in this browser.
+        Would you like to continue it?
+      </p>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="startOverBtn">
+          Start over
+        </button>
+
+        <button type="button" class="btn btn-primary" id="continueDraftBtn">
+          Continue
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================
+       KHUJAND MUN — JAVASCRIPT
+       ========================================================= */
+
+    /* =========================================================
+       1. CONFIGURATION
+       Edit event/payment settings here.
+       ========================================================= */
+
+    const CONFIG = {
+      eventName: "Khujand MUN",
+      eventYear: "2026",
+
+      eventDate: "[УКАЖИТЕ ДАТУ]",
+      deadline: "3 August [YEAR]",
+      location: "Khujand, Tajikistan",
+
+      fee: 100,
+      currency: "TJS",
+
+      paymentRecipient: "[PAYMENT RECIPIENT]",
+      paymentMethod: "[PAYMENT METHOD]",
+      paymentDetails: "[PAYMENT DETAILS]",
+
+      // Leave empty for local/demo mode.
+      // Later you can connect your backend/API here.
+      apiEndpoint: ""
+    };
+
+    /* =========================================================
+       2. GLOBAL STATE
+       ========================================================= */
+
+    const STORAGE_KEY = "khujand_mun_application_draft_v1";
+    const FINAL_STORAGE_KEY = "khujand_mun_submitted_application_v1";
+
+    let currentStep = 1;
+    let receiptFile = null;
+    let generatedApplication = null;
+    let toastTimer = null;
+
+    /* =========================================================
+       3. DOM HELPERS
+       ========================================================= */
+
+    const $ = (selector, parent = document) => parent.querySelector(selector);
+    const $$ = (selector, parent = document) => [...parent.querySelectorAll(selector)];
+
+    /* =========================================================
+       4. INITIALIZATION
+       ========================================================= */
+
+    document.addEventListener("DOMContentLoaded", () => {
+      applyConfig();
+      setupHeader();
+      setupNavigation();
+      setupRegistration();
+      setupSliders();
+      setupConditionalFields();
+      setupUpload();
+      setupTextCounters();
+      setupFAQ();
+      setupDraftRecovery();
+      setupEditButtons();
+
+      loadLocalDraftIfAvailable();
+      updateRequiredCount();
+    });
+
+    /* =========================================================
+       5. APPLY CONFIG
+       ========================================================= */
+
+    function applyConfig() {
+      const feeText = `${CONFIG.fee} ${CONFIG.currency}`;
+
+      $("#heroFee").textContent = feeText;
+      $("#eventFee").textContent = feeText;
+      $("#eventDate").textContent = CONFIG.eventDate;
+      $("#eventLocation").textContent = CONFIG.location;
+      $("#eventDeadline").textContent = CONFIG.deadline;
+
+      $("#paymentPrice").textContent = feeText;
+      $("#paymentConfirmationAmount").textContent = feeText;
+
+      $("#paymentRecipient").textContent = CONFIG.paymentRecipient;
+      $("#paymentMethod").textContent = CONFIG.paymentMethod;
+      $("#paymentDetails").textContent = CONFIG.paymentDetails;
+
+      document.title = `${CONFIG.eventName} — Model United Nations Conference`;
+    }
+
+    /* =========================================================
+       6. HEADER
+       ========================================================= */
+
+    function setupHeader() {
+      const header = $("#header");
+
+      window.addEventListener("scroll", () => {
+        header.classList.toggle("scrolled", window.scrollY > 20);
+      }, { passive: true });
+    }
+
+    function setupNavigation() {
+      const toggle = $("#menuToggle");
+      const nav = $("#navLinks");
+
+      toggle.addEventListener("click", () => {
+        const isOpen = nav.classList.toggle("open");
+        toggle.setAttribute("aria-expanded", String(isOpen));
+        document.body.classList.toggle("menu-open", isOpen);
+      });
+
+      $$("#navLinks a").forEach(link => {
+        link.addEventListener("click", () => {
+          nav.classList.remove("open");
+          toggle.setAttribute("aria-expanded", "false");
+          document.body.classList.remove("menu-open");
+        });
+      });
+    }
+
+    /* =========================================================
+       7. REGISTRATION SETUP
+       ========================================================= */
+
+    function setupRegistration() {
+      $("#nextBtn").addEventListener("click", handleNext);
+      $("#prevBtn").addEventListener("click", handlePrevious);
+
+      $("#birthDate").addEventListener("change", updateAge);
+
+      $("#city").addEventListener("change", () => {
+        $("#otherCityGroup").style.display =
+          $("#city").value === "Other" ? "block" : "none";
+      });
+
+      $$("#formArea .input, #formArea .select, #formArea .textarea")
+        .forEach(input => {
+          input.addEventListener("input", () => {
+            clearFieldError(input);
+            saveDraftDebounced();
+            updateRequiredCount();
+          });
+
+          input.addEventListener("change", () => {
+            clearFieldError(input);
+            saveDraftDebounced();
+            updateRequiredCount();
+          });
+        });
+
+      $$("#formArea input[type='radio'], #formArea input[type='checkbox']")
+        .forEach(input => {
+          input.addEventListener("change", () => {
+            saveDraftDebounced();
+            updateRequiredCount();
+          });
+        });
+    }
+
+    /* =========================================================
+       8. STEP NAVIGATION
+       ========================================================= */
+
+    function handleNext() {
+      if (!validateStep(currentStep)) {
+        showToast("Please complete the required fields.", "error");
+        scrollToFirstError();
+        return;
+      }
+
+      if (currentStep < 7) {
+        currentStep++;
+        showStep(currentStep);
+
+        if (currentStep === 7) {
+          renderReview();
+        }
+      }
+    }
+
+    function handlePrevious() {
+      if (currentStep > 1) {
+        currentStep--;
+        showStep(currentStep);
+      }
+    }
+
+    function showStep(step) {
+      currentStep = step;
+
+      $$(".form-step").forEach(item => {
+        item.classList.toggle(
+          "active",
+          Number(item.dataset.step) === step
+        );
+      });
+
+      $$(".step").forEach(item => {
+        const number = Number(item.dataset.stepIndicator);
+
+        item.classList.toggle("active", number === step);
+        item.classList.toggle("done", number < step);
+      });
+
+      const progress = ((step - 1) / 6) * 100;
+      $("#progressFill").style.width = `${Math.max(progress, 14.28)}%`;
+
+      $("#prevBtn").style.display = step > 1 ? "inline-flex" : "none";
+
+      $("#nextBtn").textContent =
+        step === 7 ? "Submit application" : "Continue →";
+
+      updateRequiredCount();
+
+      if (step === 7) {
+        renderReview();
+      }
+
+      document.querySelector(".registration-shell").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    }
+
+    /* =========================================================
+       9. VALIDATION
+       ========================================================= */
+
+    function validateStep(step) {
+      clearAllErrors();
+
+      if (step === 1) return validatePersonal();
+      if (step === 2) return validateEducation();
+      if (step === 3) return validateEnglish();
+      if (step === 4) return true;
+      if (step === 5) return validateMotivation();
+      if (step === 6) return validatePayment();
+      if (step === 7) {
+        return submitApplicationFlow();
+      }
+
+      return true;
+    }
+
+    function validatePersonal() {
+      let valid = true;
+
+      valid = requiredText("firstName", "Please enter your first name.") && valid;
+      valid = requiredText("lastName", "Please enter your last name.") && valid;
+      valid = requiredText("birthDate", "Please enter your date of birth.") && valid;
+
+      const birthDate = $("#birthDate").value;
+
+      if (birthDate) {
+        const age = calculateAge(birthDate);
+
+        if (age < 0 || age > 120) {
+          setError("birthDate", "Please enter a valid date of birth.");
+          valid = false;
+        }
+      }
+
+      const phone = $("#phone").value.trim();
+
+      if (!phone) {
+        setError("phone", "Please enter your phone number.");
+        valid = false;
+      } else if (!/^\+?[\d\s().-]{7,20}$/.test(phone)) {
+        setError("phone", "Please enter a valid phone number.");
+        valid = false;
+      }
+
+      const email = $("#email").value.trim();
+
+      if (!email) {
+        setError("email", "Please enter your email address.");
+        valid = false;
+      } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        setError("email", "Please enter a valid email address.");
+        valid = false;
+      }
+
+      const city = $("#city").value;
+
+      if (!city) {
+        setError("city", "Please select your city.");
+        valid = false;
+      }
+
+      if (city === "Other" && !$("#otherCity").value.trim()) {
+        setError("otherCity", "Please enter your city.");
+        valid = false;
+      }
+
+      return valid;
+    }
+
+    function validateEducation() {
+      let valid = true;
+
+      const status = getRadio("educationStatus");
+
+      if (!status) {
+        $("#educationStatusError").textContent =
+          "Please select your current status.";
+        valid = false;
+      }
+
+      valid = requiredText(
+        "institution",
+        "Please enter your school or university."
+      ) && valid;
+
+      return valid;
+    }
+
+    function validateEnglish() {
+      const level = getRadio("englishLevel");
+
+      if (!level) {
+        $("#englishLevelError").textContent =
+          "Please select your English level.";
+        return false;
+      }
+
+      return true;
+    }
+
+    function validateMotivation() {
+      let valid = true;
+
+      const why = $("#whyJoin").value.trim();
+      const expectations = $("#expectations").value.trim();
+
+      if (!why) {
+        setError("whyJoin", "Please tell us why you want to participate.");
+        valid = false;
+      } else if (why.length < 100) {
+        setError(
+          "whyJoin",
+          `Please write at least 100 characters. You currently have ${why.length}.`
+        );
+        valid = false;
+      }
+
+      if (!expectations) {
+        setError(
+          "expectations",
+          "Please tell us what you expect to gain."
+        );
+        valid = false;
+      }
+
+      if (!$("#skillToImprove").value) {
+        setError(
+          "skillToImprove",
+          "Please select a skill you would like to improve."
+        );
+        valid = false;
+      }
+
+      return valid;
+    }
+
+    function validatePayment() {
+      let valid = true;
+
+      if (!receiptFile) {
+        $("#receiptError").textContent =
+          "Please upload your payment receipt.";
+        valid = false;
+      }
+
+      const checkboxRules = [
+        ["paymentConfirmed", "paymentConfirmedError", "Please confirm your payment."],
+        ["infoAccurate", "infoAccurateError", "Please confirm that your information is accurate."],
+        ["eventRules", "eventRulesError", "Please agree to the event rules."],
+        ["assignmentRules", "assignmentRulesError", "Please confirm that you understand the assignment rules."],
+        ["certificateNotice", "certificateNoticeError", "Please confirm that you understand the certificate notice."]
+      ];
+
+      checkboxRules.forEach(([id, errorId, message]) => {
+        if (!$("#" + id).checked) {
+          $("#" + errorId).textContent = message;
+          valid = false;
+        }
+      });
+
+      return valid;
+    }
+
+    function requiredText(id, message) {
+      const input = $("#" + id);
+
+      if (!input || !input.value.trim()) {
+        setError(id, message);
+        return false;
+      }
+
+      return true;
+    }
+
+    function setError(id, message) {
+      const input = $("#" + id);
+
+      if (!input) return;
+
+      input.classList.add("invalid");
+
+      const group = input.closest(".form-group");
+
+      if (group) {
+        const error = $(".field-error", group);
+
+        if (error) {
+          error.textContent = message;
+        }
+      }
+    }
+
+    function clearFieldError(input) {
+      if (!input) return;
+
+      input.classList.remove("invalid");
+
+      const group = input.closest(".form-group");
+
+      if (group) {
+        const error = $(".field-error", group);
+
+        if (error) {
+          error.textContent = "";
+        }
+      }
+    }
+
+    function clearAllErrors() {
+      $$(".field-error").forEach(error => {
+        error.textContent = "";
+      });
+
+      $$(".invalid").forEach(input => {
+        input.classList.remove("invalid");
+      });
+    }
+
+    function scrollToFirstError() {
+      const errorInput = $(".invalid");
+
+      if (errorInput) {
+        errorInput.scrollIntoView({
+          behavior: "smooth",
+          block: "center"
+        });
+
+        setTimeout(() => errorInput.focus(), 250);
+        return;
+      }
+
+      const visibleError = $$(".field-error").find(
+        item => item.textContent.trim()
+      );
+
+      if (visibleError) {
+        visibleError.scrollIntoView({
+          behavior: "smooth",
+          block: "center"
+        });
+      }
+    }
+
+    /* =========================================================
+       10. AGE
+       ========================================================= */
+
+    function calculateAge(dateString) {
+      const birth = new Date(dateString + "T00:00:00");
+
+      if (Number.isNaN(birth.getTime())) return "";
+
+      const today = new Date();
+
+      let age = today.getFullYear() - birth.getFullYear();
+
+      const monthDifference = today.getMonth() - birth.getMonth();
+
+      if (
+        monthDifference < 0 ||
+        (monthDifference === 0 && today.getDate() < birth.getDate())
+      ) {
+        age--;
+      }
+
+      return age;
+    }
+
+    function updateAge() {
+      const date = $("#birthDate").value;
+      const age = calculateAge(date);
+
+      $("#age").value = age === "" ? "" : age;
+
+      saveDraftDebounced();
+    }
+
+    /* =========================================================
+       11. RADIO HELPERS
+       ========================================================= */
+
+    function getRadio(name) {
+      const selected = $(`input[name="${name}"]:checked`);
+      return selected ? selected.value : "";
+    }
+
+    function getCheckboxes(name) {
+      return $$(`input[name="${name}"]:checked`).map(input => input.value);
+    }
+
+    /* =========================================================
+       12. CONDITIONAL FIELDS
+       ========================================================= */
+
+    function setupConditionalFields() {
+      $$("input[name='englishEventsAnswer']").forEach(input => {
+        input.addEventListener("change", () => {
+          $("#englishEventsGroup").style.display =
+            getRadio("englishEventsAnswer") === "Yes"
+              ? "block"
+              : "none";
+        });
+      });
+
+      $$("input[name='mun']").forEach(input => {
+        input.addEventListener("change", () => {
+          $("#munDetails").style.display =
+            getRadio("mun") === "Yes"
+              ? "block"
+              : "none";
+        });
+      });
+    }
+
+    /* =========================================================
+       13. ENGLISH SLIDERS
+       ========================================================= */
+
+    function setupSliders() {
+      $$("[data-skill]").forEach(slider => {
+        slider.addEventListener("input", () => {
+          updateSliderOutput(slider);
+          saveDraftDebounced();
+        });
+
+        updateSliderOutput(slider);
+      });
+    }
+
+    function updateSliderOutput(slider) {
+      const skill = slider.dataset.skill;
+      const value = Number(slider.value);
+
+      const labels = {
+        1: "Needs work",
+        2: "Developing",
+        3: "Good",
+        4: "Strong",
+        5: "Excellent"
+      };
+
+      const output = $(`[data-output="${skill}"]`);
+
+      if (output) {
+        output.textContent = `${value} / 5 — ${labels[value]}`;
+      }
+    }
+
+    /* =========================================================
+       14. TEXT COUNTERS
+       ========================================================= */
+
+    function setupTextCounters() {
+      updateCounter(
+        $("#whyJoin"),
+        $("#whyJoinCounter"),
+        1500,
+        100
+      );
+
+      updateCounter(
+        $("#expectations"),
+        $("#expectationsCounter"),
+        1000,
+        0
+      );
+
+      $("#whyJoin").addEventListener("input", () => {
+        updateCounter(
+          $("#whyJoin"),
+          $("#whyJoinCounter"),
+          1500,
+          100
+        );
+      });
+
+      $("#expectations").addEventListener("input", () => {
+        updateCounter(
+          $("#expectations"),
+          $("#expectationsCounter"),
+          1000,
+          0
+        );
+      });
+    }
+
+    function updateCounter(input, output, max, min) {
+      const length = input.value.length;
+
+      output.textContent =
+        `${length} / ${max} characters` +
+        (min ? ` · minimum ${min}` : "");
+
+      output.classList.toggle(
+        "warning",
+        min > 0 && length > 0 && length < min
+      );
+
+      output.classList.toggle(
+        "valid",
+        min > 0 && length >= min
+      );
+    }
+
+    /* =========================================================
+       15. FILE UPLOAD
+       ========================================================= */
+
+    function setupUpload() {
+      const input = $("#receiptInput");
+      const box = $("#uploadBox");
+
+      input.addEventListener("change", () => {
+        if (input.files.length) {
+          handleReceipt(input.files[0]);
+        }
+      });
+
+      ["dragenter", "dragover"].forEach(eventName => {
+        box.addEventListener(eventName, event => {
+          event.preventDefault();
+          box.classList.add("dragover");
+        });
+      });
+
+      ["dragleave", "drop"].forEach(eventName => {
+        box.addEventListener(eventName, event => {
+          event.preventDefault();
+          box.classList.remove("dragover");
+        });
+      });
+
+      box.addEventListener("drop", event => {
+        const files = event.dataTransfer.files;
+
+        if (files.length) {
+          handleReceipt(files[0]);
+        }
+      });
+
+      $("#removeFile").addEventListener("click", removeReceipt);
+    }
+
+    function handleReceipt(file) {
+      const maxSize = 5 * 1024 * 1024;
+
+      const allowedTypes = [
+        "image/jpeg",
+        "image/png",
+        "image/webp",
+        "application/pdf"
+      ];
+
+      const extension = file.name.split(".").pop().toLowerCase();
+
+      const allowedExtensions = [
+        "jpg",
+        "jpeg",
+        "png",
+        "webp",
+        "pdf"
+      ];
+
+      if (
+        !allowedTypes.includes(file.type) ||
+        !allowedExtensions.includes(extension)
+      ) {
+        $("#receiptError").textContent =
+          "Unsupported file type. Please upload JPG, JPEG, PNG, WEBP or PDF.";
+        return;
+      }
+
+      if (file.size > maxSize) {
+        $("#receiptError").textContent =
+          "File is too large. Maximum size is 5 MB.";
+        return;
+      }
+
+      receiptFile = file;
+
+      $("#receiptError").textContent = "";
+      $("#fileName").textContent = file.name;
+      $("#fileSize").textContent = formatBytes(file.size);
+
+      const icon = $("#fileIcon");
+
+      if (file.type === "application/pdf") {
+        icon.textContent = "PDF";
+      } else {
+        icon.textContent = "IMG";
+      }
+
+      $("#filePreview").classList.add("show");
+
+      saveDraftDebounced();
+      updateRequiredCount();
+    }
+
+    function removeReceipt() {
+      receiptFile = null;
+      $("#receiptInput").value = "";
+      $("#filePreview").classList.remove("show");
+      $("#receiptError").textContent = "";
+
+      saveDraftDebounced();
+      updateRequiredCount();
+    }
+
+    function formatBytes(bytes) {
+      if (!bytes) return "0 KB";
+
+      const units = ["B", "KB", "MB"];
+      const index = Math.min(
+        Math.floor(Math.log(bytes) / Math.log(1024)),
+        units.length - 1
+      );
+
+      return `${(bytes / Math.pow(1024, index)).toFixed(1)} ${units[index]}`;
+    }
+
+    /* =========================================================
+       16. PAYMENT COPY
+       ========================================================= */
+
+    $("#copyPayment").addEventListener("click", async () => {
+      const text =
+`Khujand MUN — Payment Details
+Recipient: ${CONFIG.paymentRecipient}
+Payment system: ${CONFIG.paymentMethod}
+Account / Phone: ${CONFIG.paymentDetails}
+Amount: ${CONFIG.fee} ${CONFIG.currency}`;
+
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("Payment details copied ✓", "success");
+      } catch {
+        showToast("Could not copy automatically.", "error");
+      }
+    });
+
+    /* =========================================================
+       17. LOCAL STORAGE / DRAFT
+       ========================================================= */
+
+    let saveTimer;
+
+    function saveDraftDebounced() {
+      clearTimeout(saveTimer);
+
+      saveTimer = setTimeout(() => {
+        saveDraft();
+      }, 800);
+    }
+
+    function saveDraft() {
+      const data = collectApplication(false);
+
+      try {
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({
+            savedAt: new Date().toISOString(),
+            step: currentStep,
+            data
+          })
+        );
+      } catch (error) {
+        console.warn("Could not save draft:", error);
+      }
+    }
+
+    function loadLocalDraftIfAvailable() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+
+        if (!raw) return;
+
+        const draft = JSON.parse(raw);
+
+        if (!draft || !draft.data) return;
+
+        $("#draftModal").classList.add("show");
+
+        $("#continueDraftBtn").onclick = () => {
+          populateApplication(draft.data);
+
+          currentStep = Number(draft.step) || 1;
+
+          $("#draftModal").classList.remove("show");
+
+          showStep(currentStep);
+
+          showToast("Your unfinished application was restored.", "success");
+        };
+
+        $("#startOverBtn").onclick = () => {
+          localStorage.removeItem(STORAGE_KEY);
+          resetForm();
+
+          $("#draftModal").classList.remove("show");
+
+          showToast("Started a fresh application.");
+        };
+
+      } catch (error) {
+        console.warn("Could not restore draft:", error);
+        localStorage.removeItem(STORAGE_KEY);
+      }
+    }
+
+    function setupDraftRecovery() {
+      window.addEventListener("beforeunload", () => {
+        saveDraft();
+      });
+    }
+
+    function resetForm() {
+      $$("#formArea input, #formArea textarea, #formArea select")
+        .forEach(element => {
+          if (element.type === "radio" || element.type === "checkbox") {
+            element.checked = false;
+          } else {
+            element.value = "";
+          }
+        });
+
+      receiptFile = null;
+
+      $("#filePreview").classList.remove("show");
+      $("#receiptInput").value = "";
+      $("#otherCityGroup").style.display = "none";
+      $("#englishEventsGroup").style.display = "none";
+      $("#munDetails").style.display = "none";
+
+      $$("[data-skill]").forEach(slider => {
+        slider.value = 3;
+        updateSliderOutput(slider);
+      });
+
+      updateAge();
+
+      currentStep = 1;
+      showStep(1);
+      clearAllErrors();
+    }
+
+    /* =========================================================
+       18. COLLECT APPLICATION DATA
+       ========================================================= */
+
+    function collectApplication(includeId = true) {
+      const personalCity =
+        $("#city").value === "Other"
+          ? $("#otherCity").value.trim()
+          : $("#city").value;
+
+      const application = {
+        registrationId: includeId
+          ? (generatedApplication?.registrationId || "")
+          : "",
+
+        submittedAt: includeId
+          ? (generatedApplication?.submittedAt || "")
+          : "",
+
+        personal: {
+          firstName: $("#firstName").value.trim(),
+          lastName: $("#lastName").value.trim(),
+          birthDate: $("#birthDate").value,
+          age: $("#age").value,
+          gender: getRadio("gender"),
+          phone: $("#phone").value.trim(),
+          telegram: $("#telegram").value.trim(),
+          email: $("#email").value.trim(),
+          city: personalCity
+        },
+
+        education: {
+          status: getRadio("educationStatus"),
+          institution: $("#institution").value.trim(),
+          grade: $("#grade").value.trim(),
+          faculty: $("#faculty").value.trim(),
+          city: $("#educationCity").value.trim(),
+          source: $("#source").value
+        },
+
+        english: {
+          level: getRadio("englishLevel"),
+          speaking: Number($("[data-skill='speaking']").value),
+          listening: Number($("[data-skill='listening']").value),
+          reading: Number($("[data-skill='reading']").value),
+          writing: Number($("[data-skill='writing']").value),
+          grammar: Number($("[data-skill='grammar']").value),
+          vocabulary: Number($("[data-skill='vocabulary']").value),
+          publicSpeaking: Number($("[data-skill='publicSpeaking']").value),
+          communicationConfidence: getRadio("communicationConfidence"),
+          englishEvents:
+            getRadio("englishEventsAnswer") === "Yes"
+              ? $("#englishEvents").value.trim()
+              : "",
+          englishSpeechExperience: getRadio("englishSpeechExperience")
+        },
+
+        experience: {
+          mun: getRadio("mun"),
+          conferences: $("#conferences").value,
+          committees: $("#committees").value.trim(),
+          countries: $("#countries").value.trim(),
+          awards: $("#awards").value.trim(),
+          debate: $("#debate").value,
+          publicSpeaking: $("#publicSpeaking").value,
+          leadership: getCheckboxes("leadership"),
+          leadershipDescription: $("#leadershipDescription").value.trim()
+        },
+
+        preferences: {
+          committee1: $("#committee1").value,
+          committee2: $("#committee2").value,
+          committee3: $("#committee3").value
+        },
+
+        motivation: {
+          whyJoin: $("#whyJoin").value.trim(),
+          expectations: $("#expectations").value.trim(),
+          skillToImprove: $("#skillToImprove").value
+        },
+
+        payment: {
+          amount: CONFIG.fee,
+          currency: CONFIG.currency,
+          receiptName: receiptFile ? receiptFile.name : "",
+          receiptSize: receiptFile ? formatBytes(receiptFile.size) : "",
+          paymentConfirmed: $("#paymentConfirmed").checked
+        }
+      };
+
+      return application;
+    }
+
+    /* =========================================================
+       19. POPULATE APPLICATION
+       ========================================================= */
+
+    function populateApplication(data) {
+      if (!data) return;
+
+      const setValue = (id, value) => {
+        const element = $("#" + id);
+
+        if (element && value !== undefined && value !== null) {
+          element.value = value;
+        }
+      };
+
+      const setRadio = (name, value) => {
+        if (!value) return;
+
+        const radio = $$(`input[name="${name}"]`)
+          .find(item => item.value === value);
+
+        if (radio) radio.checked = true;
+      };
+
+      const setCheckboxes = (name, values) => {
+        if (!Array.isArray(values)) return;
+
+        $$(`input[name="${name}"]`).forEach(input => {
+          input.checked = values.includes(input.value);
+        });
+      };
+
+      setValue("firstName", data.personal?.firstName);
+      setValue("lastName", data.personal?.lastName);
+      setValue("birthDate", data.personal?.birthDate);
+      setValue("age", data.personal?.age);
+      setRadio("gender", data.personal?.gender);
+      setValue("phone", data.personal?.phone);
+      setValue("telegram", data.personal?.telegram);
+      setValue("email", data.personal?.email);
+
+      const city = data.personal?.city || "";
+
+      const cityOptions = [
+        "Khujand",
+        "Dushanbe",
+        "Istaravshan",
+        "Panjakent",
+        "Tursunzoda"
+      ];
+
+      if (cityOptions.includes(city)) {
+        setValue("city", city);
+      } else if (city) {
+        setValue("city", "Other");
+        setValue("otherCity", city);
+        $("#otherCityGroup").style.display = "block";
+      }
+
+      setRadio("educationStatus", data.education?.status);
+      setValue("institution", data.education?.institution);
+      setValue("grade", data.education?.grade);
+      setValue("faculty", data.education?.faculty);
+      setValue("educationCity", data.education?.city);
+      setValue("source", data.education?.source);
+
+      setRadio("englishLevel", data.english?.level);
+
+      const skills = [
+        "speaking",
+        "listening",
+        "reading",
+        "writing",
+        "grammar",
+        "vocabulary",
+        "publicSpeaking"
+      ];
+
+      skills.forEach(skill => {
+        const slider = $(`[data-skill="${skill}"]`);
+
+        if (slider && data.english?.[skill]) {
+          slider.value = data.english[skill];
+          updateSliderOutput(slider);
+        }
+      });
+
+      setRadio(
+        "communicationConfidence",
+        data.english?.communicationConfidence
+      );
+
+      setRadio(
+        "englishEventsAnswer",
+        data.english?.englishEvents ? "Yes" : ""
+      );
+
+      setValue("englishEvents", data.english?.englishEvents);
+      setRadio(
+        "englishSpeechExperience",
+        data.english?.englishSpeechExperience
+      );
+
+      setRadio("mun", data.experience?.mun);
+      setValue("conferences", data.experience?.conferences);
+      setValue("committees", data.experience?.committees);
+      setValue("countries", data.experience?.countries);
+      setValue("awards", data.experience?.awards);
+      setValue("debate", data.experience?.debate);
+      setValue("publicSpeaking", data.experience?.publicSpeaking);
+
+      setCheckboxes(
+        "leadership",
+        data.experience?.leadership
+      );
+
+      setValue(
+        "leadershipDescription",
+        data.experience?.leadershipDescription
+      );
+
+      setValue("committee1", data.preferences?.committee1);
+      setValue("committee2", data.preferences?.committee2);
+      setValue("committee3", data.preferences?.committee3);
+
+      setValue("whyJoin", data.motivation?.whyJoin);
+      setValue("expectations", data.motivation?.expectations);
+      setValue("skillToImprove", data.motivation?.skillToImprove);
+
+      setValue("paymentConfirmed", data.payment?.paymentConfirmed);
+
+      if (data.payment?.paymentConfirmed) {
+        $("#paymentConfirmed").checked = true;
+      }
+
+      updateCounter(
+        $("#whyJoin"),
+        $("#whyJoinCounter"),
+        1500,
+        100
+      );
+
+      updateCounter(
+        $("#expectations"),
+        $("#expectationsCounter"),
+        1000,
+        0
+      );
+
+      $("#englishEventsGroup").style.display =
+        data.english?.englishEvents ? "block" : "none";
+
+      $("#munDetails").style.display =
+        data.experience?.mun === "Yes" ? "block" : "none";
+    }
+
+    /* =========================================================
+       20. REQUIRED COUNT
+       ========================================================= */
+
+    function updateRequiredCount() {
+      const required = getMissingRequiredFields(currentStep);
+
+      $("#requiredCount").textContent =
+        required === 0
+          ? "All required fields complete"
+          : `${required} required ${required === 1 ? "field" : "fields"} remaining`;
+    }
+
+    function getMissingRequiredFields(step) {
+      let count = 0;
+
+      if (step === 1) {
+        [
+          $("#firstName").value.trim(),
+          $("#lastName").value.trim(),
+          $("#birthDate").value,
+          $("#phone").value.trim(),
+          $("#email").value.trim(),
+          $("#city").value
+        ].forEach(value => {
+          if (!value) count++;
+        });
+
+        if (
+          $("#city").value === "Other" &&
+          !$("#otherCity").value.trim()
+        ) {
+          count++;
+        }
+      }
+
+      if (step === 2) {
+        if (!getRadio("educationStatus")) count++;
+        if (!$("#institution").value.trim()) count++;
+      }
+
+      if (step === 3) {
+        if (!getRadio("englishLevel")) count++;
+      }
+
+      if (step === 5) {
+        if ($("#whyJoin").value.trim().length < 100) count++;
+        if (!$("#expectations").value.trim()) count++;
+        if (!$("#skillToImprove").value) count++;
+      }
+
+      if (step === 6) {
+        if (!receiptFile) count++;
+        if (!$("#paymentConfirmed").checked) count++;
+        if (!$("#infoAccurate").checked) count++;
+        if (!$("#eventRules").checked) count++;
+        if (!$("#assignmentRules").checked) count++;
+        if (!$("#certificateNotice").checked) count++;
+      }
+
+      return count;
+    }
+
+    /* =========================================================
+       21. REVIEW
+       ========================================================= */
+
+    function renderReview() {
+      const data = collectApplication(false);
+
+      $("#reviewPersonal").innerHTML = [
+        reviewLine("Name", `${data.personal.firstName} ${data.personal.lastName}`),
+        reviewLine("Date of birth", data.personal.birthDate),
+        reviewLine("Age", data.personal.age),
+        reviewLine("Phone", data.personal.phone),
+        reviewLine("Email", data.personal.email),
+        reviewLine("City", data.personal.city)
+      ].join("");
+
+      $("#reviewEducation").innerHTML = [
+        reviewLine("Status", data.education.status),
+        reviewLine("Institution", data.education.institution),
+        reviewLine("Grade / Course", data.education.grade || "—"),
+        reviewLine("Major", data.education.faculty || "—")
+      ].join("");
+
+      $("#reviewEnglish").innerHTML = [
+        reviewLine("Level", data.english.level),
+        reviewLine("Communication", data.english.communicationConfidence || "—"),
+        reviewLine("Speaking", `${data.english.speaking} / 5`),
+        reviewLine("Listening", `${data.english.listening} / 5`),
+        reviewLine("Public speaking", `${data.english.publicSpeaking} / 5`)
+      ].join("");
+
+      $("#reviewExperience").innerHTML = [
+        reviewLine("MUN", data.experience.mun || "—"),
+        reviewLine("Debate", data.experience.debate || "—"),
+        reviewLine("Speaking", data.experience.publicSpeaking || "—"),
+        reviewLine(
+          "Leadership",
+          data.experience.leadership.length
+            ? data.experience.leadership.join(", ")
+            : "None selected"
+        )
+      ].join("");
+
+      $("#reviewMotivation").innerHTML = [
+        reviewLine("Skill to improve", data.motivation.skillToImprove),
+        reviewLine("Committee 1", data.preferences.committee1 || "—"),
+        reviewLine("Committee 2", data.preferences.committee2 || "—"),
+        reviewLine("Committee 3", data.preferences.committee3 || "—"),
+        reviewLine("Motivation", data.motivation.whyJoin)
+      ].join("");
+
+      $("#reviewPayment").innerHTML = [
+        reviewLine(
+          "Amount",
+          `${CONFIG.fee} ${CONFIG.currency}`
+        ),
+        reviewLine(
+          "Receipt",
+          receiptFile ? receiptFile.name : "Not uploaded"
+        ),
+        reviewLine(
+          "Payment confirmed",
+          data.payment.paymentConfirmed ? "Yes" : "No"
+        )
+      ].join("");
+    }
+
+    function reviewLine(label, value) {
+      return `
+        <div class="review-line">
+          <span>${escapeHTML(String(label))}</span>
+          <strong>${escapeHTML(String(value || "—"))}</strong>
+        </div>
+      `;
+    }
+
+    /* =========================================================
+       22. EDIT BUTTONS
+       ========================================================= */
+
+    function setupEditButtons() {
+      $$(".edit-btn").forEach(button => {
+        button.addEventListener("click", () => {
+          const step = Number(button.dataset.editStep);
+
+          showStep(step);
+        });
+      });
+    }
+
+    /* =========================================================
+       23. SUBMISSION
+       ========================================================= */
+
+    async function submitApplicationFlow() {
+      const data = collectApplication(false);
+
+      const registrationId = generateRegistrationId();
+
+      generatedApplication = {
+        ...data,
+        registrationId,
+        submittedAt: new Date().toISOString()
+      };
+
+      try {
+        localStorage.setItem(
+          FINAL_STORAGE_KEY,
+          JSON.stringify(generatedApplication)
+        );
+      } catch (error) {
+        console.warn("Could not save final application:", error);
+      }
+
+      /*
+        Backend-ready architecture.
+
+        If CONFIG.apiEndpoint is filled in later, this function can
+        POST the application to the organizer's backend.
+
+        The current version intentionally does not claim that data
+        has reached a server.
+      */
+
+      await submitApplication(generatedApplication);
+
+      showSuccess(generatedApplication);
+
+      return true;
+    }
+
+    async function submitApplication(data) {
+      if (!CONFIG.apiEndpoint) {
+        // Demo/local mode.
+        await new Promise(resolve => setTimeout(resolve, 900));
+        return {
+          mode: "local",
+          success: true
+        };
+      }
+
+      try {
+        const response = await fetch(CONFIG.apiEndpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(data)
+        });
+
+        if (!response.ok) {
+          throw new Error("Backend returned an error.");
+        }
+
+        return await response.json();
+      } catch (error) {
+        console.error("API submission failed:", error);
+
+        /*
+          The application remains locally saved.
+          Do not pretend that the server received it.
+        */
+
+        showToast(
+          "The application was saved locally, but the server could not be reached.",
+          "error"
+        );
+
+        return {
+          mode: "local-fallback",
+          success: false
+        };
+      }
+    }
+
+    function generateRegistrationId() {
+      const random = Math.random()
+        .toString(36)
+        .substring(2, 6)
+        .toUpperCase();
+
+      return `KMUN-${CONFIG.eventYear}-${random}`;
+    }
+
+    /* =========================================================
+       24. SUCCESS SCREEN
+       ========================================================= */
+
+    function showSuccess(data) {
+      $("#formArea").style.display = "none";
+      $("#registrationTop").style.display = "none";
+      $("#successScreen").classList.add("active");
+
+      $("#successRegistrationId").textContent =
+        data.registrationId;
+
+      $("#successName").textContent =
+        `${data.personal.firstName} ${data.personal.lastName}`;
+
+      $("#successEmail").textContent =
+        data.personal.email;
+
+      window.scrollTo({
+        top: $("#register").offsetTop - 80,
+        behavior: "smooth"
+      });
+    }
+
+    /* =========================================================
+       25. COPY REGISTRATION ID
+       ========================================================= */
+
+    $("#copyRegistrationId").addEventListener("click", async () => {
+      if (!generatedApplication) return;
+
+      try {
+        await navigator.clipboard.writeText(
+          generatedApplication.registrationId
+        );
+
+        showToast("Registration ID copied ✓", "success");
+      } catch {
+        showToast("Could not copy the Registration ID.", "error");
+      }
+    });
+
+    /* =========================================================
+       26. DOWNLOAD SUMMARY
+       ========================================================= */
+
+    $("#downloadSummary").addEventListener("click", () => {
+      if (!generatedApplication) return;
+
+      const data = generatedApplication;
+
+      const summary = `
+KHUJAND MUN
+Model United Nations Conference
+==============================================
+
+APPLICATION SUMMARY
+
+Registration ID:
+${data.registrationId}
+
+Submitted at:
+${new Date(data.submittedAt).toLocaleString()}
+
+PERSONAL INFORMATION
+----------------------------------------------
+Name: ${data.personal.firstName} ${data.personal.lastName}
+Date of birth: ${data.personal.birthDate}
+Age: ${data.personal.age}
+Gender: ${data.personal.gender || "—"}
+Phone: ${data.personal.phone}
+Telegram: ${data.personal.telegram || "—"}
+Email: ${data.personal.email}
+City: ${data.personal.city}
+
+EDUCATION
+----------------------------------------------
+Status: ${data.education.status}
+Institution: ${data.education.institution}
+Grade / Course: ${data.education.grade || "—"}
+Faculty / Major: ${data.education.faculty || "—"}
+Institution city: ${data.education.city || "—"}
+Source: ${data.education.source || "—"}
+
+ENGLISH & SKILLS
+----------------------------------------------
+English level: ${data.english.level}
+Communication: ${data.english.communicationConfidence || "—"}
+
+Speaking: ${data.english.speaking}/5
+Listening: ${data.english.listening}/5
+Reading: ${data.english.reading}/5
+Writing: ${data.english.writing}/5
+Grammar: ${data.english.grammar}/5
+Vocabulary: ${data.english.vocabulary}/5
+Public speaking: ${data.english.publicSpeaking}/5
+
+English-speaking events:
+${data.english.englishEvents || "—"}
+
+English speech experience:
+${data.english.englishSpeechExperience || "—"}
+
+MUN & EXPERIENCE
+----------------------------------------------
+Previous MUN: ${data.experience.mun || "—"}
+Number of conferences: ${data.experience.conferences || "—"}
+Previous committees: ${data.experience.committees || "—"}
+Countries represented: ${data.experience.countries || "—"}
+Awards: ${data.experience.awards || "—"}
+Debate: ${data.experience.debate || "—"}
+Public speaking: ${data.experience.publicSpeaking || "—"}
+Leadership:
+${data.experience.leadership.length
+  ? data.experience.leadership.join(", ")
+  : "None selected"}
+
+Leadership description:
+${data.experience.leadershipDescription || "—"}
+
+MOTIVATION
+----------------------------------------------
+Why participate:
+${data.motivation.whyJoin}
+
+Expected gains:
+${data.motivation.expectations}
+
+Skill to improve:
+${data.motivation.skillToImprove}
+
+COMMITTEE PREFERENCES
+----------------------------------------------
+1st preference: ${data.preferences.committee1 || "—"}
+2nd preference: ${data.preferences.committee2 || "—"}
+3rd preference: ${data.preferences.committee3 || "—"}
+
+PAYMENT
+----------------------------------------------
+Amount: ${data.payment.amount} ${data.payment.currency}
+Receipt: ${data.payment.receiptName}
+Payment confirmed: ${data.payment.paymentConfirmed ? "Yes" : "No"}
+
+APPLICATION STATUS
+----------------------------------------------
+Payment status: Submitted
+Application status: Pending verification
+
+IMPORTANT NOTICE
+----------------------------------------------
+Khujand MUN is an independent educational simulation
+of the United Nations. It is not affiliated with or
+endorsed by the United Nations.
+
+This summary was generated locally in the browser.
+`.trim();
+
+      const blob = new Blob([summary], {
+        type: "text/plain;charset=utf-8"
+      });
+
+      const url = URL.createObjectURL(blob);
+
+      const link = document.createElement("a");
+      link.href = url;
+      link.download =
+        `${data.registrationId}-application-summary.txt`;
+
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+
+      URL.revokeObjectURL(url);
+
+      showToast("Application summary downloaded.", "success");
+    });
+
+    /* =========================================================
+       27. FAQ
+       ========================================================= */
+
+    function setupFAQ() {
+      $$(".faq-question").forEach(button => {
+        button.addEventListener("click", () => {
+          const item = button.closest(".faq-item");
+          const answer = $(".faq-answer", item);
+
+          const isOpen = item.classList.contains("open");
+
+          $$(".faq-item").forEach(other => {
+            other.classList.remove("open");
+            $(".faq-answer", other).style.maxHeight = null;
+          });
+
+          if (!isOpen) {
+            item.classList.add("open");
+            answer.style.maxHeight = answer.scrollHeight + "px";
+          }
+        });
+      });
+    }
+
+    /* =========================================================
+       28. TOAST
+       ========================================================= */
+
+    function showToast(message, type = "") {
+      const toast = $("#toast");
+
+      toast.textContent = message;
+      toast.className = `toast show ${type}`;
+
+      clearTimeout(toastTimer);
+
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 3000);
+    }
+
+    /* =========================================================
+       29. HTML ESCAPING
+       ========================================================= */
+
+    function escapeHTML(value) {
+      return value
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    /* =========================================================
+       30. KEYBOARD / ACCESSIBILITY
+       ========================================================= */
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        const modal = $("#draftModal");
+
+        if (modal.classList.contains("show")) {
+          modal.classList.remove("show");
+        }
+      }
+    });
+
+    /* =========================================================
+       31. PREVENT ACCIDENTAL FORM SUBMISSION
+       ========================================================= */
+
+    document.addEventListener("keydown", event => {
+      if (
+        event.key === "Enter" &&
+        event.target.tagName === "INPUT" &&
+        event.target.type !== "textarea"
+      ) {
+        /*
+          Prevent accidental step changes when pressing Enter
+          inside regular inputs.
+        */
+        event.preventDefault();
+      }
+    });
+
+    /* =========================================================
+       32. FINAL LOCAL SAVE ON INPUT
+       ========================================================= */
+
+    document.addEventListener("input", event => {
+      if (
+        event.target.closest("#formArea") &&
+        event.target.id !== "receiptInput"
+      ) {
+        saveDraftDebounced();
+      }
+    });
+
+    document.addEventListener("change", event => {
+      if (event.target.closest("#formArea")) {
+        saveDraftDebounced();
+      }
+    });
+  </script>
+
+</body>
+</html>
